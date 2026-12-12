@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<title>北九州と福岡の人口はなぜ逆転したのか｜出典・参考資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 出典：デジタル庁デザインシステム https://design.digital.go.jp/dads/ （@digital-go-jp/design-tokens 2.0.1, MIT。役割の割り当て・ダークの段階・読み物の寸法は独自に編集） */
+/* ---------- tokens: light (ratios against --bg #FFFFFF; text >= 4.5:1 at every size, inks also on their tint) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;            /* white — --ds-paper */
+  --surface:#F2F2F2;       /* solid-gray-50 — --ds-surface */
+  --text:#1A1A1A;          /* solid-gray-900 17.40 — --ds-ink */
+  --text-muted:#4D4D4D;    /* solid-gray-700 8.45, on surface 7.55 — --ds-ink-2 */
+  --text-subtle:#666666;   /* solid-gray-600 5.74, on surface 5.13 */
+  --line:#CCCCCC;          /* solid-gray-200 — --ds-rule, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.00, on surface 3.58 */
+  --cat-1:#0031D8; --cat-1-bg:#E8F1FE;  /* blue-800 8.64 (--ds-accent), on blue-50 7.59 */
+  --cat-2:#115A36; --cat-2-bg:#E6F5EC;  /* green-900 8.27, on green-50 7.34 */
+  --cat-3:#6E5600; --cat-3-bg:#FBF5E0;  /* yellow-1100 7.01, on yellow-50 6.43 */
+  --cat-4:#8B008B; --cat-4-bg:#F3E5F4;  /* magenta-900 8.50, on magenta-50 7.01 */
+  --caution:#AC3E00; --caution-bg:#FFEEE2; /* orange-900 6.10, on orange-50 5.40 (--ds-warn orange-800 is 4.29 there) */
+  --accent:var(--cat-1); --accent-bg:var(--cat-1-bg);
+
+  /* DADS: Noto Sans JP in 400/700 for Japanese and English alike; local Noto Sans CJK JP / Hiragino as fallback */
+  --font-body:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","Noto Sans Mono","SF Mono",Menlo,Consolas,monospace;
+  /* DADS type steps: 14 floor, 16/17 body, 18 lead, 20/22 h3, 28/32 h2, 36/45 h1 (larger steps from 768px) */
+  --fs-caption:.875rem; --fs-small:.875rem; --fs-body:1.0625rem; --fs-lead:1.125rem;
+  --fs-h3:1.25rem; --fs-h2:1.75rem; --fs-h1:2.25rem;
+  --lh-body:1.75; --lh-tight:1.4; --flow:16px;
+  /* DADS 8px spacing base; radii are DADS --border-radius-8 / -4, for code and focus only */
+  --measure:40rem; --section-gap:64px; --radius:8px; --radius-sm:4px; --fig-max:460px;
+}
+/* ---------- tokens: dark (DADS primitives; ratios against --bg #1A1A1A, inks also on their tint) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1A1A; --surface:#333333;
+    --text:#F2F2F2; --text-muted:#CCCCCC; --text-subtle:#B3B3B3;
+    --line:#4D4D4D; --line-strong:#7F7F7F;
+    --cat-1:#9DB7F9; --cat-1-bg:#000060;
+    --cat-2:#71C598; --cat-2-bg:#032213;
+    --cat-3:#EBB700; --cat-3-bg:#604B00;
+    --cat-4:#FF8EFF; --cat-4-bg:#3B003B;
+    --caution:#FFA66D; --caution-bg:#541E00;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1A1A;            /* solid-gray-900 */
+  --surface:#333333;       /* solid-gray-800 */
+  --text:#F2F2F2;          /* solid-gray-50 15.55, on surface 11.29 */
+  --text-muted:#CCCCCC;    /* solid-gray-200 10.84, on surface 7.87 */
+  --text-subtle:#B3B3B3;   /* solid-gray-300 8.30, on surface 6.03 */
+  --line:#4D4D4D;          /* solid-gray-700 2.06, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.35, on surface 3.16 */
+  --cat-1:#9DB7F9; --cat-1-bg:#000060;  /* blue-300 8.76, on blue-1200 9.05 */
+  --cat-2:#71C598; --cat-2-bg:#032213;  /* green-300 8.41, on green-1200 8.17 */
+  --cat-3:#EBB700; --cat-3-bg:#604B00;  /* yellow-500 9.37, on yellow-1200 4.52 */
+  --cat-4:#FF8EFF; --cat-4-bg:#3B003B;  /* magenta-300 8.76, on magenta-1200 8.46 */
+  --caution:#FFA66D; --caution-bg:#541E00; /* orange-300 9.06, on orange-1200 6.99 */
+}
+:root[data-theme="light"]{color-scheme:light}
+/* page accent: pick one category per page */
+.acc-1{--accent:var(--cat-1);--accent-bg:var(--cat-1-bg)}
+.acc-2{--accent:var(--cat-2);--accent-bg:var(--cat-2-bg)}
+.acc-3{--accent:var(--cat-3);--accent-bg:var(--cat-3-bg)}
+.acc-4{--accent:var(--cat-4);--accent-bg:var(--cat-4-bg)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 16px;background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:var(--fs-body);line-height:var(--lh-body);line-break:strict;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+:lang(en){--lh-body:1.7;--lh-tight:1.3;--measure:38rem}
+.page{max-width:var(--measure);margin:0 auto;padding-block:40px 96px;counter-reset:fig}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance;margin:0;font-weight:700;font-feature-settings:"palt"}
+:lang(ja) :is(h1,h2,h3,.lead,figcaption){word-break:auto-phrase}
+h1{font-size:var(--fs-h1);letter-spacing:.01em}
+h2{font-size:var(--fs-h2);scroll-margin-top:24px}
+h3{font-size:var(--fs-h3);scroll-margin-top:24px}
+p,ul,ol,dl,figure,table,pre,blockquote{margin:0}
+p{text-wrap:pretty}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:8px}
+li::marker{color:var(--text-subtle)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+strong{font-weight:700}
+small,.small{font-size:var(--fs-small)}
+/* inline code follows its context size but never drops under the 14px floor */
+code,kbd{font-family:var(--font-mono);font-size:max(.875em,var(--fs-small));background:var(--surface);border-radius:var(--radius-sm);padding:.1em .35em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- vertical flow ---------- */
+.page-head>*+*,section>*+*,.flow>*+*{margin-top:var(--flow)}
+.flow>*+section,.flow>section+*{margin-top:var(--section-gap)}
+section>h2+*{margin-top:16px}
+section>*+h3{margin-top:32px}
+section>h3+*{margin-top:8px}
+section>*+.fig,section>.fig+*,section>*+.tbl,section>.tbl+*{margin-top:32px}
+
+/* ---------- page head ---------- */
+.page-head{padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:0 16px}
+.kicker b{color:var(--accent)}
+.lead{font-size:var(--fs-lead);color:var(--text-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:.02em}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:.12em}
+.flow{margin-top:40px}
+
+/* ---------- section number ---------- */
+h2 .no{display:block;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* ---------- toc (この章で分かること) ---------- */
+.toc{border-block:1px solid var(--line);padding-block:16px}
+.toc .label,.aside .label,.summary .label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em}
+.toc .label{color:var(--accent);margin-bottom:8px}
+.toc ul,.toc ol{margin:0}
+
+/* ---------- asides ---------- */
+/* asides are not interactive: square corners (DADS radii stay on code and focus) */
+.aside{padding:16px 24px;font-size:1rem;display:grid;gap:8px}
+.note{background:var(--surface)}
+.note .label{color:var(--text-muted)}
+.analogy{background:var(--accent-bg)}
+.analogy .label{color:var(--accent)}
+.caution{background:var(--caution-bg);box-shadow:inset 3px 0 0 var(--caution)}
+.caution .label{color:var(--caution)}
+.aside-quiet{border:1px dashed var(--line-strong)}
+.aside-quiet .label{color:var(--text-muted)}
+.tag{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;border:1px solid var(--line-strong);padding:0 .4em;margin-right:.4em;white-space:nowrap}
+
+/* ---------- figures ---------- */
+.fig{counter-increment:fig;display:grid;gap:16px}
+.fig svg{display:block;width:100%;max-width:var(--fig-max);height:auto;margin-inline:auto;overflow:visible}
+.fig.is-wide svg{max-width:100%}
+.fig figcaption{font-size:var(--fs-small);color:var(--text-muted);line-height:1.75;text-wrap:pretty}
+.fig figcaption::before{content:"図" counter(fig) "　";font-weight:700;color:var(--text)}
+:lang(en) .fig figcaption::before{content:"Fig. " counter(fig) "  "}
+.only-wide{display:none!important}
+@media (min-width:600px){.only-wide{display:block!important}.only-narrow{display:none!important}}
+/* svg vocabulary: text */
+.fig svg text{font-family:var(--font-body);font-size:16px;fill:var(--text)}
+.fig svg .t-sm{font-size:14px;fill:var(--text-muted)}
+.fig svg .t-hd{font-size:17px;font-weight:700}
+.fig svg .t-acc{fill:var(--accent)}
+.fig svg .t-c1{fill:var(--cat-1)} .fig svg .t-c2{fill:var(--cat-2)} .fig svg .t-c3{fill:var(--cat-3)} .fig svg .t-c4{fill:var(--cat-4)}
+/* svg vocabulary: shapes */
+.fig svg .node{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.fig svg .node-soft{fill:var(--surface);stroke:none}
+.fig svg .node-plan{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:5 4}
+.fig svg .node-acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.75}
+.fig svg .node-c1{fill:var(--cat-1-bg);stroke:var(--cat-1);stroke-width:1.5}
+.fig svg .node-c2{fill:var(--cat-2-bg);stroke:var(--cat-2);stroke-width:1.5}
+.fig svg .node-c3{fill:var(--cat-3-bg);stroke:var(--cat-3);stroke-width:1.5}
+.fig svg .node-c4{fill:var(--cat-4-bg);stroke:var(--cat-4);stroke-width:1.5}
+.fig svg .zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.fig svg .zone-soft{fill:var(--surface);stroke:none}
+.fig svg .bar{fill:var(--line-strong)}
+.fig svg .bar-acc{fill:var(--accent)}
+.fig svg .dot{fill:var(--text-muted)}
+.fig svg .f-acc{fill:var(--accent)}
+.fig svg .f-c1{fill:var(--cat-1)} .fig svg .f-c2{fill:var(--cat-2)} .fig svg .f-c3{fill:var(--cat-3)} .fig svg .f-c4{fill:var(--cat-4)}
+/* svg vocabulary: lines (arrowheads come from the shared #arw / #arw-acc markers) */
+.fig svg .ln{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+.fig svg .ln-acc{fill:none;stroke:var(--accent);stroke-width:2}
+.fig svg .ln-dash{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.fig svg .ln-base{fill:none;stroke:var(--text);stroke-width:1.5}
+.ah{fill:var(--text-muted)} .ah-acc{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border-block:1.5px solid var(--text)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0}
+th{font-size:var(--fs-caption);font-weight:700;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--line-strong)}
+td{border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th:last-child,td:last-child{padding-right:0}
+td.key{font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- terms, steps, code ---------- */
+dl.terms{display:grid;gap:0}
+dl.terms dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+dl.terms dt:first-child{border-top:0;padding-top:0}
+dl.terms dd{margin:0 0 16px;color:var(--text-muted);font-size:1rem}
+ol.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.5em;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.2em;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-small);
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.75em;height:1.75em;display:grid;place-items:center;line-height:1}
+pre{white-space:pre;background:var(--surface);border-radius:var(--radius);padding:16px;overflow-x:auto;font-size:var(--fs-small);line-height:1.7}
+pre code{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:inherit;white-space:pre}
+blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(--text-muted)}
+
+/* ---------- dialogue (mentor on the left, learner on the right) ---------- */
+.dialog{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.line .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-small);font-weight:700;line-height:1;letter-spacing:0}
+/* bubbles are not interactive: square, the side and the tint say who speaks */
+.line .say{justify-self:start;max-width:34rem;padding:8px 16px;display:grid;gap:8px}
+.line .say>p{margin:0}
+.line.mentor .who{background:var(--accent);color:var(--bg)}
+.line.mentor .say{background:var(--accent-bg)}
+.line.learner{grid-template-columns:minmax(0,1fr) 32px}
+.line.learner .who{grid-column:2;grid-row:1;border:1.5px solid var(--line-strong);color:var(--text-muted);background:var(--bg)}
+.line.learner .say{grid-column:1;grid-row:1;justify-self:end;background:var(--surface)}
+.line .say pre{margin-top:0}
+.stage{font-size:var(--fs-small);color:var(--text-muted);font-style:italic;text-align:center;text-wrap:balance}
+:lang(ja) .stage{font-style:normal} /* DADS: no italics in Japanese */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- ending ---------- */
+.summary{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:8px}
+.summary .label{color:var(--accent)}
+.summary ol,.summary ul{margin:0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-small)}
+.pager a{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.pager a span{font-size:var(--fs-caption);color:var(--text-muted)}
+.pager a b{text-decoration:underline;text-underline-offset:.2em}
+.pager .next{margin-left:auto;text-align:right}
+.fine{font-size:var(--fs-caption);color:var(--text-subtle);line-height:1.7}
+
+@media (min-width:768px){
+  :root{--fs-h3:1.375rem;--fs-h2:2rem;--fs-h1:2.8125rem}
+}
+@media (max-width:480px){
+  :root{--fs-body:1rem;--fs-lead:1.0625rem;--section-gap:48px}
+  .aside{padding:16px}
+  td.key{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page acc-1">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="arw-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-acc"/></marker>
+  </defs>
+</svg>
+<header class="page-head">
+  <p class="kicker"><b>地形で読む日本史</b><span>出典・参考資料</span></p>
+  <h1>北九州と福岡の人口はなぜ逆転したのか</h1>
+  <p class="lead">北九州と福岡の人口は、いつ、なぜ逆転したのでしょうか。かつて北九州市は福岡市の約1.4倍の人口がありました。いまは福岡市が北九州市のおよそ1.8倍です。</p>
+  <p class="lead">北九州が急に衰えて抜かれたのか。それとも別のことが起きていたのか。国勢調査の数と、北九州市・福岡市・国の資料を読みながら、地図と写真で見ていきます。</p>
+  <p class="meta"><span>資料 34 件</span><span><a href="https://youtu.be/uIeINXnV45k">YouTube で動画を見る</a></span></p>
+</header>
+
+<div class="flow">
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="no">01</span>参考にした資料</h2>
+    <p>動画の語りが述べた事実は、次の資料から取りました。</p>
+    <ol>
+      <li><a href="https://www.customs.go.jp/kyotsu/map/moji/moji_m.htm">門司税関所在地案内（税関）</a></li>
+      <li><a href="https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/toukeisyo/2025/documents/2025_0301.pdf">福岡市統計書 令和7年版「第３章 人口 １ 人口・面積の推移」（福岡市）</a></li>
+      <li><a href="https://ssl.city.kitakyushu.lg.jp/files/001110897.pdf">資料１ 北九州市の人口推移等について（北九州市）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/files/000020139.pdf">Ⅰ 平成17年国勢調査結果の概要（北九州市）</a></li>
+      <li><a href="https://www.pref.fukuoka.lg.jp/uploaded/attachment/298921.pdf">令和７年国勢調査人口等基本集計結果 結果の要約（福岡県）</a></li>
+      <li><a href="https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20260701.pdf">令和8年 全国都道府県市区町村別面積調（7月1日時点）（国土地理院）</a></li>
+      <li><a href="https://www.city.fukuoka.lg.jp/soki/tokeichosa/shisei/toukei/toukeisyo/2025/documents/2025_0201.pdf">福岡市統計書 令和7年版「第２章 土地・気象 １ 市域の変遷」（福岡市）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/contents/924_10252.html">洞海湾の歴史（北九州市 渡船事業所）</a></li>
+      <li><a href="https://www.pref.fukuoka.lg.jp/somu/graph-f/2021winter/yahata/index.html">グラフふくおか 2021 WINTER「官営八幡製鐵所120年」（福岡県）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/wakamatsu/file_0007.html">歴史（北九州市発足前）（北九州市 若松区役所）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/wakamatsu/file_0002.html">若松区の概要（北九州市 若松区役所）</a></li>
+      <li><a href="https://www.customs.go.jp/moji/moji_history/moji_history.html">門司税関の歴史（門司税関）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/contents/02100262.html">【市指定】東田第一高炉跡（北九州市）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/contents/924_10811.html">産業の隆興と公害の発生（北九州市 環境局）</a></li>
+      <li><a href="https://ssl.city.kitakyushu.lg.jp/files/001083123.pdf">北九州市産業振興未来戦略（北九州市 産業経済局、令和6年3月）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/files/000742116.pdf">北九州市都市計画マスタープラン（改定）資料５ まちづくりの背景と実績（北九州市）</a></li>
+      <li><a href="https://ijuu-teijuu.pref.fukuoka.lg.jp/municipalities/history.html">歴史（福岡県 移住・定住ポータルサイト）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/files/000863964.pdf">北九州市年表 昭和38年（1963）～昭和47年（1972）・北九州市合併経過年表（北九州市）</a></li>
+      <li><a href="https://www.nipponsteel.com/works/kyushu/yawata/history/history4.html">1950～1969 八幡製鉄株式会社時代（日本製鉄 九州製鉄所八幡地区）</a></li>
+      <li><a href="https://www.nipponsteel.com/works/kyushu/yawata/history/history5.html">1970～現在 新日本製鉄株式会社時代～日本製鉄へ（日本製鉄 九州製鉄所八幡地区）</a></li>
+      <li><a href="https://www.nipponsteel.com/works/east-nippon/kimitsu/history/">歴史・沿革（君津地区）（日本製鉄 東日本製鉄所）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/page/dayori/260215/pdf/files/260215_page03.pdf">北九州市政だより 令和8年2月15日号「市政だよりと振り返る北九州市」（北九州市）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/category/90000752.html">7区の紹介（北九州市）</a></li>
+      <li><a href="https://catalog.lib.kyushu-u.ac.jp/opac_download_md/7388878/p131.pdf">石黒正紀「コラム１ 北九州市と福岡市」（『地理学視点の福岡 : 都市圏成長の背景』花書院、2024年）</a></li>
+      <li><a href="https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/fukuokashikihonkosokihonkeikaku/documents/01_dai9jifukuokashikihonkeikaku.pdf">第９次福岡市基本計画（福岡市）</a></li>
+      <li><a href="https://www.mlit.go.jp/common/001116824.pdf">新全国総合開発計画（増補）（昭和44年5月30日閣議決定。国土交通省）</a></li>
+      <li><a href="https://www.pref.fukuoka.lg.jp/contents/gaiyou-jinkoutochiiki.html">県の人口と県内4地域の特徴（福岡県）</a></li>
+      <li><a href="https://www.nippon.com/ja/features/h00078/">新幹線の歴史（nippon.com）</a></li>
+      <li><a href="https://en.agi.or.jp/media/publications/report/report2021-05.pdf">調査報告書21－05「北九州市における産業構造の変化と将来性」（アジア成長研究所、令和4年3月）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/files/001139924.pdf">北九州市の将来人口について（北九州市）</a></li>
+      <li><a href="https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/jinkobijyon-sogosenryaku/documents/R8.3_jinkou_vision.pdf">（参考）福岡市 人口ビジョン（改訂版） その後の推移（福岡市、令和8年3月）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/files/001187657.pdf">“２年連続”人口転入超過達成のポイント（北九州市 政策局、令和8年1月8日）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/contents/924_10814.html">公害克服への取り組み（北九州市 環境局）</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/files/001146959.pdf">九州製鉄所八幡地区にて「大型電炉での高級鋼製造」の投資決定！（北九州市、令和7年5月30日）</a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="no">02</span>クレジット</h2>
+    <ul>
+      <li>音声: VOICEPEAK 女性1</li>
+      <li>地図: Natural Earth</li>
+      <li>写真: 20100720 Fukuoka 3697 / Jakub Hałun（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:20100720_Fukuoka_3697.jpg">https://commons.wikimedia.org/wiki/File:20100720_Fukuoka_3697.jpg</a></li>
+      <li>写真: Wakato Bridge KitaKyushu Japan 01 / 八幡鋼太郎（CC BY-SA 3.0） <a href="https://commons.wikimedia.org/wiki/File:Wakato_Bridge_KitaKyushu_Japan_01.jpg">https://commons.wikimedia.org/wiki/File:Wakato_Bridge_KitaKyushu_Japan_01.jpg</a></li>
+      <li>写真: Fukuoka City from Fukuoka Tower 3 / そらみみ（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Fukuoka_City_from_Fukuoka_Tower_3.jpg">https://commons.wikimedia.org/wiki/File:Fukuoka_City_from_Fukuoka_Tower_3.jpg</a></li>
+      <li>写真: Mount Sarakurayama from Wakamatsu Wharf of Kitakyushu Port 3 / そらみみ（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Mount_Sarakurayama_from_Wakamatsu_Wharf_of_Kitakyushu_Port_3.jpg">https://commons.wikimedia.org/wiki/File:Mount_Sarakurayama_from_Wakamatsu_Wharf_of_Kitakyushu_Port_3.jpg</a></li>
+      <li>写真: 140721 Kokura Castle Kitakyushu Japan07s3 / 663highland（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:140721_Kokura_Castle_Kitakyushu_Japan07s3.jpg">https://commons.wikimedia.org/wiki/File:140721_Kokura_Castle_Kitakyushu_Japan07s3.jpg</a></li>
+      <li>統計: 「国勢調査」（総務省統計局）を加工して作成 <a href="https://www.stat.go.jp/data/kokusei/">https://www.stat.go.jp/data/kokusei/</a></li>
+      <li>写真: Fukuoka Tower and Muromigawa River 3 / そらみみ（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Fukuoka_Tower_and_Muromigawa_River_3.jpg">https://commons.wikimedia.org/wiki/File:Fukuoka_Tower_and_Muromigawa_River_3.jpg</a></li>
+      <li>写真: Kitakyushu (北九州), Fukuoka Prefecture, Japan February 2026 - Murasaki River / Sharon Hahn Darlin（CC BY 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Kitakyushu_(%E5%8C%97%E4%B9%9D%E5%B7%9E),_Fukuoka_Prefecture,_Japan_February_2026_-_Murasaki_River.jpg">https://commons.wikimedia.org/wiki/File:Kitakyushu_(%E5%8C%97%E4%B9%9D%E5%B7%9E),_Fukuoka_Prefecture,_Japan_February_2026_-_Murasaki_River.jpg</a></li>
+      <li>写真: Mouth of Muromigawa River from Washio-Atago Shrine / そらみみ (Soramimi)（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Mouth_of_Muromigawa_River_from_Washio-Atago_Shrine.JPG">https://commons.wikimedia.org/wiki/File:Mouth_of_Muromigawa_River_from_Washio-Atago_Shrine.JPG</a></li>
+      <li>写真: Mitsui-Tagawa coal mine Chimney / M-MIX（CC BY-SA 3.0） <a href="https://commons.wikimedia.org/wiki/File:Mitsui-Tagawa_coal_mine_Chimney.jpg">https://commons.wikimedia.org/wiki/File:Mitsui-Tagawa_coal_mine_Chimney.jpg</a></li>
+      <li>イメージ: Muse（写真と地図のほかの絵は、場面を説明するためのイメージです）</li>
+      <li>写真: Wakamatsu seaside street 02 / 水だらけのプール（CC0） <a href="https://commons.wikimedia.org/wiki/File:Wakamatsu_seaside_street_02.jpg">https://commons.wikimedia.org/wiki/File:Wakamatsu_seaside_street_02.jpg</a></li>
+      <li>写真: 140721 Moji Port Kitakyushu Japan02s4 / 663highland（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:140721_Moji_Port_Kitakyushu_Japan02s4.jpg">https://commons.wikimedia.org/wiki/File:140721_Moji_Port_Kitakyushu_Japan02s4.jpg</a></li>
+      <li>写真: First Head Office building of the Imperial Steel Works in January 2019 / Nick-D（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:First_Head_Office_building_of_the_Imperial_Steel_Works_in_January_2019.jpg">https://commons.wikimedia.org/wiki/File:First_Head_Office_building_of_the_Imperial_Steel_Works_in_January_2019.jpg</a></li>
+      <li>空中写真: 地理院タイル（全国最新写真（シームレス））を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>写真: View of Tadakuma coal mountain from Yoshio Bridge / STA3816（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:View_of_Tadakuma_coal_mountain_from_Yoshio_Bridge.jpg">https://commons.wikimedia.org/wiki/File:View_of_Tadakuma_coal_mountain_from_Yoshio_Bridge.jpg</a></li>
+      <li>写真: Sumitomo Metal Industries Kokura, -4 Aug. 2011 a / Wolfgang Burggraf（CC BY-SA 3.0） <a href="https://commons.wikimedia.org/wiki/File:Sumitomo_Metal_Industries_Kokura,_-4_Aug._2011_a.jpg">https://commons.wikimedia.org/wiki/File:Sumitomo_Metal_Industries_Kokura,_-4_Aug._2011_a.jpg</a></li>
+      <li>写真: 140721 Yawata Steel Works from RRH Kitakyushu Japan01s3 / 663highland（CC BY-SA 3.0）※ <a href="https://commons.wikimedia.org/wiki/File:140721_Yawata_Steel_Works_from_RRH_Kitakyushu_Japan01s3.jpg">https://commons.wikimedia.org/wiki/File:140721_Yawata_Steel_Works_from_RRH_Kitakyushu_Japan01s3.jpg</a></li>
+      <li>写真: Higashida First Blast Furnace / Kugel~commonswiki（パブリックドメイン） <a href="https://commons.wikimedia.org/wiki/File:Higashida_First_Blast_Furnace.JPG">https://commons.wikimedia.org/wiki/File:Higashida_First_Blast_Furnace.JPG</a></li>
+      <li>写真: View near Sanroku Station (Sarakurayama Cable Car) / そらみみ（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:View_near_Sanroku_Station_(Sarakurayama_Cable_Car).jpg">https://commons.wikimedia.org/wiki/File:View_near_Sanroku_Station_(Sarakurayama_Cable_Car).jpg</a></li>
+      <li>写真: Kitakyushu (北九州), Fukuoka Prefecture, Japan 🇯🇵 Kokura Castle and bridge / Sharon Hahn Darlin（CC BY 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Kitakyushu_(%E5%8C%97%E4%B9%9D%E5%B7%9E),_Fukuoka_Prefecture,_Japan_%F0%9F%87%AF%F0%9F%87%B5_Kokura_Castle_and_bridge.jpg">https://commons.wikimedia.org/wiki/File:Kitakyushu_(%E5%8C%97%E4%B9%9D%E5%B7%9E),_Fukuoka_Prefecture,_Japan_%F0%9F%87%AF%F0%9F%87%B5_Kokura_Castle_and_bridge.jpg</a></li>
+      <li>写真: Kihinkan Hall of Former Fukuoka Prefecture Public Hall 2 / そらみみ（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Kihinkan_Hall_of_Former_Fukuoka_Prefecture_Public_Hall_2.jpg">https://commons.wikimedia.org/wiki/File:Kihinkan_Hall_of_Former_Fukuoka_Prefecture_Public_Hall_2.jpg</a></li>
+      <li>写真: Former faculty of engineering main building, Hakozaki, Kyushu University 20150203 / 新幹線（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Former_faculty_of_engineering_main_building,_Hakozaki,_Kyushu_University_20150203.jpg">https://commons.wikimedia.org/wiki/File:Former_faculty_of_engineering_main_building,_Hakozaki,_Kyushu_University_20150203.jpg</a></li>
+      <li>写真: Fukuoka Prefectural Road Route 602 view south from Tenjin-Hashiguchi Intersection Tenjin-1 and 2-chōme Chūō-ku Fukuoka City 20221229 / Hirho（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Fukuoka_Prefectural_Road_Route_602_view_south_from_Tenjin-Hashiguchi_Intersection_Tenjin-1_and_2-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_City_20221229.jpg">https://commons.wikimedia.org/wiki/File:Fukuoka_Prefectural_Road_Route_602_view_south_from_Tenjin-Hashiguchi_Intersection_Tenjin-1_and_2-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_City_20221229.jpg</a></li>
+      <li>地図: 「国土数値情報（鉄道データ）」（国土交通省）を加工して作成 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html">https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html</a></li>
+      <li>写真: Beetle in Hakata Port / Christophe95（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Beetle_in_Hakata_Port.jpg">https://commons.wikimedia.org/wiki/File:Beetle_in_Hakata_Port.jpg</a></li>
+      <li>写真: ShinkansenR67 22-7951 Hakata 20070212 / Olegushka（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:ShinkansenR67_22-7951_Hakata_20070212.jpg">https://commons.wikimedia.org/wiki/File:ShinkansenR67_22-7951_Hakata_20070212.jpg</a></li>
+      <li>写真: Moji Port and Kammonkyo Bridge / そらみみ (Soramimi)（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Moji_Port_and_Kammonkyo_Bridge.JPG">https://commons.wikimedia.org/wiki/File:Moji_Port_and_Kammonkyo_Bridge.JPG</a></li>
+      <li>写真: Hakata Station 博多駅 01 / ノボホショコロトソ（CC BY 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Hakata_Station_%E5%8D%9A%E5%A4%9A%E9%A7%85_01.jpg">https://commons.wikimedia.org/wiki/File:Hakata_Station_%E5%8D%9A%E5%A4%9A%E9%A7%85_01.jpg</a></li>
+      <li>写真: Train of Sanyo Shinkansen Stopping at Hakata Station / そらみみ (Soramimi)（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Train_of_Sanyo_Shinkansen_Stopping_at_Hakata_Station.jpg">https://commons.wikimedia.org/wiki/File:Train_of_Sanyo_Shinkansen_Stopping_at_Hakata_Station.jpg</a></li>
+      <li>写真: Fukuoka Tower and Muromigawa River 2 / そらみみ（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Fukuoka_Tower_and_Muromigawa_River_2.jpg">https://commons.wikimedia.org/wiki/File:Fukuoka_Tower_and_Muromigawa_River_2.jpg</a></li>
+      <li>写真: Dokai Bay and Kawashiro Wharf of Kitakyushu Port 2 / そらみみ（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Dokai_Bay_and_Kawashiro_Wharf_of_Kitakyushu_Port_2.jpg">https://commons.wikimedia.org/wiki/File:Dokai_Bay_and_Kawashiro_Wharf_of_Kitakyushu_Port_2.jpg</a></li>
+      <li>写真: Tobata 20220101 080518 / Ka23 13（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Tobata_20220101_080518.jpg">https://commons.wikimedia.org/wiki/File:Tobata_20220101_080518.jpg</a></li>
+      <li>写真: 門司港湾合同庁舎 / 玄海093（CC BY-SA 4.0）（明るさと彩度を調整） <a href="https://commons.wikimedia.org/wiki/File:%E9%96%80%E5%8F%B8%E6%B8%AF%E6%B9%BE%E5%90%88%E5%90%8C%E5%BA%81%E8%88%8E.jpg">https://commons.wikimedia.org/wiki/File:%E9%96%80%E5%8F%B8%E6%B8%AF%E6%B9%BE%E5%90%88%E5%90%8C%E5%BA%81%E8%88%8E.jpg</a></li>
+      <li>ライセンス: CC BY-SA 4.0 <a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a></li>
+      <li>ライセンス: CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0/">https://creativecommons.org/licenses/by-sa/3.0/</a></li>
+      <li>ライセンス: CC BY 4.0 <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></li>
+      <li>ライセンス: CC0 <a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a></li>
+      <li>写真はすべて切り抜き・拡大縮小をし、文字を重ねて使用（※は明るさも調整）</li>
+    </ul>
+  </section>
+
+  <p class="fine">資料の内容は、それぞれの公開元のページで確かめられます。リンク先が変わったときは、このページを直します。</p>
+</div>
+</div>
+</body>
+</html>
