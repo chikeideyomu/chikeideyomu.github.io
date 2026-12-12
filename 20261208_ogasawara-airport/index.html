@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<title>小笠原：東京なのに、なぜ飛行機で行けず船で24時間なのか｜出典・参考資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 出典：デジタル庁デザインシステム https://design.digital.go.jp/dads/ （@digital-go-jp/design-tokens 2.0.1, MIT。役割の割り当て・ダークの段階・読み物の寸法は独自に編集） */
+/* ---------- tokens: light (ratios against --bg #FFFFFF; text >= 4.5:1 at every size, inks also on their tint) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;            /* white — --ds-paper */
+  --surface:#F2F2F2;       /* solid-gray-50 — --ds-surface */
+  --text:#1A1A1A;          /* solid-gray-900 17.40 — --ds-ink */
+  --text-muted:#4D4D4D;    /* solid-gray-700 8.45, on surface 7.55 — --ds-ink-2 */
+  --text-subtle:#666666;   /* solid-gray-600 5.74, on surface 5.13 */
+  --line:#CCCCCC;          /* solid-gray-200 — --ds-rule, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.00, on surface 3.58 */
+  --cat-1:#0031D8; --cat-1-bg:#E8F1FE;  /* blue-800 8.64 (--ds-accent), on blue-50 7.59 */
+  --cat-2:#115A36; --cat-2-bg:#E6F5EC;  /* green-900 8.27, on green-50 7.34 */
+  --cat-3:#6E5600; --cat-3-bg:#FBF5E0;  /* yellow-1100 7.01, on yellow-50 6.43 */
+  --cat-4:#8B008B; --cat-4-bg:#F3E5F4;  /* magenta-900 8.50, on magenta-50 7.01 */
+  --caution:#AC3E00; --caution-bg:#FFEEE2; /* orange-900 6.10, on orange-50 5.40 (--ds-warn orange-800 is 4.29 there) */
+  --accent:var(--cat-1); --accent-bg:var(--cat-1-bg);
+
+  /* DADS: Noto Sans JP in 400/700 for Japanese and English alike; local Noto Sans CJK JP / Hiragino as fallback */
+  --font-body:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","Noto Sans Mono","SF Mono",Menlo,Consolas,monospace;
+  /* DADS type steps: 14 floor, 16/17 body, 18 lead, 20/22 h3, 28/32 h2, 36/45 h1 (larger steps from 768px) */
+  --fs-caption:.875rem; --fs-small:.875rem; --fs-body:1.0625rem; --fs-lead:1.125rem;
+  --fs-h3:1.25rem; --fs-h2:1.75rem; --fs-h1:2.25rem;
+  --lh-body:1.75; --lh-tight:1.4; --flow:16px;
+  /* DADS 8px spacing base; radii are DADS --border-radius-8 / -4, for code and focus only */
+  --measure:40rem; --section-gap:64px; --radius:8px; --radius-sm:4px; --fig-max:460px;
+}
+/* ---------- tokens: dark (DADS primitives; ratios against --bg #1A1A1A, inks also on their tint) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1A1A; --surface:#333333;
+    --text:#F2F2F2; --text-muted:#CCCCCC; --text-subtle:#B3B3B3;
+    --line:#4D4D4D; --line-strong:#7F7F7F;
+    --cat-1:#9DB7F9; --cat-1-bg:#000060;
+    --cat-2:#71C598; --cat-2-bg:#032213;
+    --cat-3:#EBB700; --cat-3-bg:#604B00;
+    --cat-4:#FF8EFF; --cat-4-bg:#3B003B;
+    --caution:#FFA66D; --caution-bg:#541E00;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1A1A;            /* solid-gray-900 */
+  --surface:#333333;       /* solid-gray-800 */
+  --text:#F2F2F2;          /* solid-gray-50 15.55, on surface 11.29 */
+  --text-muted:#CCCCCC;    /* solid-gray-200 10.84, on surface 7.87 */
+  --text-subtle:#B3B3B3;   /* solid-gray-300 8.30, on surface 6.03 */
+  --line:#4D4D4D;          /* solid-gray-700 2.06, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.35, on surface 3.16 */
+  --cat-1:#9DB7F9; --cat-1-bg:#000060;  /* blue-300 8.76, on blue-1200 9.05 */
+  --cat-2:#71C598; --cat-2-bg:#032213;  /* green-300 8.41, on green-1200 8.17 */
+  --cat-3:#EBB700; --cat-3-bg:#604B00;  /* yellow-500 9.37, on yellow-1200 4.52 */
+  --cat-4:#FF8EFF; --cat-4-bg:#3B003B;  /* magenta-300 8.76, on magenta-1200 8.46 */
+  --caution:#FFA66D; --caution-bg:#541E00; /* orange-300 9.06, on orange-1200 6.99 */
+}
+:root[data-theme="light"]{color-scheme:light}
+/* page accent: pick one category per page */
+.acc-1{--accent:var(--cat-1);--accent-bg:var(--cat-1-bg)}
+.acc-2{--accent:var(--cat-2);--accent-bg:var(--cat-2-bg)}
+.acc-3{--accent:var(--cat-3);--accent-bg:var(--cat-3-bg)}
+.acc-4{--accent:var(--cat-4);--accent-bg:var(--cat-4-bg)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 16px;background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:var(--fs-body);line-height:var(--lh-body);line-break:strict;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+:lang(en){--lh-body:1.7;--lh-tight:1.3;--measure:38rem}
+.page{max-width:var(--measure);margin:0 auto;padding-block:40px 96px;counter-reset:fig}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance;margin:0;font-weight:700;font-feature-settings:"palt"}
+:lang(ja) :is(h1,h2,h3,.lead,figcaption){word-break:auto-phrase}
+h1{font-size:var(--fs-h1);letter-spacing:.01em}
+h2{font-size:var(--fs-h2);scroll-margin-top:24px}
+h3{font-size:var(--fs-h3);scroll-margin-top:24px}
+p,ul,ol,dl,figure,table,pre,blockquote{margin:0}
+p{text-wrap:pretty}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:8px}
+li::marker{color:var(--text-subtle)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+strong{font-weight:700}
+small,.small{font-size:var(--fs-small)}
+/* inline code follows its context size but never drops under the 14px floor */
+code,kbd{font-family:var(--font-mono);font-size:max(.875em,var(--fs-small));background:var(--surface);border-radius:var(--radius-sm);padding:.1em .35em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- vertical flow ---------- */
+.page-head>*+*,section>*+*,.flow>*+*{margin-top:var(--flow)}
+.flow>*+section,.flow>section+*{margin-top:var(--section-gap)}
+section>h2+*{margin-top:16px}
+section>*+h3{margin-top:32px}
+section>h3+*{margin-top:8px}
+section>*+.fig,section>.fig+*,section>*+.tbl,section>.tbl+*{margin-top:32px}
+
+/* ---------- page head ---------- */
+.page-head{padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:0 16px}
+.kicker b{color:var(--accent)}
+.lead{font-size:var(--fs-lead);color:var(--text-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:.02em}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:.12em}
+.flow{margin-top:40px}
+
+/* ---------- section number ---------- */
+h2 .no{display:block;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* ---------- toc (この章で分かること) ---------- */
+.toc{border-block:1px solid var(--line);padding-block:16px}
+.toc .label,.aside .label,.summary .label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em}
+.toc .label{color:var(--accent);margin-bottom:8px}
+.toc ul,.toc ol{margin:0}
+
+/* ---------- asides ---------- */
+/* asides are not interactive: square corners (DADS radii stay on code and focus) */
+.aside{padding:16px 24px;font-size:1rem;display:grid;gap:8px}
+.note{background:var(--surface)}
+.note .label{color:var(--text-muted)}
+.analogy{background:var(--accent-bg)}
+.analogy .label{color:var(--accent)}
+.caution{background:var(--caution-bg);box-shadow:inset 3px 0 0 var(--caution)}
+.caution .label{color:var(--caution)}
+.aside-quiet{border:1px dashed var(--line-strong)}
+.aside-quiet .label{color:var(--text-muted)}
+.tag{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;border:1px solid var(--line-strong);padding:0 .4em;margin-right:.4em;white-space:nowrap}
+
+/* ---------- figures ---------- */
+.fig{counter-increment:fig;display:grid;gap:16px}
+.fig svg{display:block;width:100%;max-width:var(--fig-max);height:auto;margin-inline:auto;overflow:visible}
+.fig.is-wide svg{max-width:100%}
+.fig figcaption{font-size:var(--fs-small);color:var(--text-muted);line-height:1.75;text-wrap:pretty}
+.fig figcaption::before{content:"図" counter(fig) "　";font-weight:700;color:var(--text)}
+:lang(en) .fig figcaption::before{content:"Fig. " counter(fig) "  "}
+.only-wide{display:none!important}
+@media (min-width:600px){.only-wide{display:block!important}.only-narrow{display:none!important}}
+/* svg vocabulary: text */
+.fig svg text{font-family:var(--font-body);font-size:16px;fill:var(--text)}
+.fig svg .t-sm{font-size:14px;fill:var(--text-muted)}
+.fig svg .t-hd{font-size:17px;font-weight:700}
+.fig svg .t-acc{fill:var(--accent)}
+.fig svg .t-c1{fill:var(--cat-1)} .fig svg .t-c2{fill:var(--cat-2)} .fig svg .t-c3{fill:var(--cat-3)} .fig svg .t-c4{fill:var(--cat-4)}
+/* svg vocabulary: shapes */
+.fig svg .node{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.fig svg .node-soft{fill:var(--surface);stroke:none}
+.fig svg .node-plan{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:5 4}
+.fig svg .node-acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.75}
+.fig svg .node-c1{fill:var(--cat-1-bg);stroke:var(--cat-1);stroke-width:1.5}
+.fig svg .node-c2{fill:var(--cat-2-bg);stroke:var(--cat-2);stroke-width:1.5}
+.fig svg .node-c3{fill:var(--cat-3-bg);stroke:var(--cat-3);stroke-width:1.5}
+.fig svg .node-c4{fill:var(--cat-4-bg);stroke:var(--cat-4);stroke-width:1.5}
+.fig svg .zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.fig svg .zone-soft{fill:var(--surface);stroke:none}
+.fig svg .bar{fill:var(--line-strong)}
+.fig svg .bar-acc{fill:var(--accent)}
+.fig svg .dot{fill:var(--text-muted)}
+.fig svg .f-acc{fill:var(--accent)}
+.fig svg .f-c1{fill:var(--cat-1)} .fig svg .f-c2{fill:var(--cat-2)} .fig svg .f-c3{fill:var(--cat-3)} .fig svg .f-c4{fill:var(--cat-4)}
+/* svg vocabulary: lines (arrowheads come from the shared #arw / #arw-acc markers) */
+.fig svg .ln{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+.fig svg .ln-acc{fill:none;stroke:var(--accent);stroke-width:2}
+.fig svg .ln-dash{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.fig svg .ln-base{fill:none;stroke:var(--text);stroke-width:1.5}
+.ah{fill:var(--text-muted)} .ah-acc{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border-block:1.5px solid var(--text)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0}
+th{font-size:var(--fs-caption);font-weight:700;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--line-strong)}
+td{border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th:last-child,td:last-child{padding-right:0}
+td.key{font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- terms, steps, code ---------- */
+dl.terms{display:grid;gap:0}
+dl.terms dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+dl.terms dt:first-child{border-top:0;padding-top:0}
+dl.terms dd{margin:0 0 16px;color:var(--text-muted);font-size:1rem}
+ol.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.5em;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.2em;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-small);
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.75em;height:1.75em;display:grid;place-items:center;line-height:1}
+pre{white-space:pre;background:var(--surface);border-radius:var(--radius);padding:16px;overflow-x:auto;font-size:var(--fs-small);line-height:1.7}
+pre code{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:inherit;white-space:pre}
+blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(--text-muted)}
+
+/* ---------- dialogue (mentor on the left, learner on the right) ---------- */
+.dialog{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.line .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-small);font-weight:700;line-height:1;letter-spacing:0}
+/* bubbles are not interactive: square, the side and the tint say who speaks */
+.line .say{justify-self:start;max-width:34rem;padding:8px 16px;display:grid;gap:8px}
+.line .say>p{margin:0}
+.line.mentor .who{background:var(--accent);color:var(--bg)}
+.line.mentor .say{background:var(--accent-bg)}
+.line.learner{grid-template-columns:minmax(0,1fr) 32px}
+.line.learner .who{grid-column:2;grid-row:1;border:1.5px solid var(--line-strong);color:var(--text-muted);background:var(--bg)}
+.line.learner .say{grid-column:1;grid-row:1;justify-self:end;background:var(--surface)}
+.line .say pre{margin-top:0}
+.stage{font-size:var(--fs-small);color:var(--text-muted);font-style:italic;text-align:center;text-wrap:balance}
+:lang(ja) .stage{font-style:normal} /* DADS: no italics in Japanese */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- ending ---------- */
+.summary{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:8px}
+.summary .label{color:var(--accent)}
+.summary ol,.summary ul{margin:0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-small)}
+.pager a{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.pager a span{font-size:var(--fs-caption);color:var(--text-muted)}
+.pager a b{text-decoration:underline;text-underline-offset:.2em}
+.pager .next{margin-left:auto;text-align:right}
+.fine{font-size:var(--fs-caption);color:var(--text-subtle);line-height:1.7}
+
+@media (min-width:768px){
+  :root{--fs-h3:1.375rem;--fs-h2:2rem;--fs-h1:2.8125rem}
+}
+@media (max-width:480px){
+  :root{--fs-body:1rem;--fs-lead:1.0625rem;--section-gap:48px}
+  .aside{padding:16px}
+  td.key{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page acc-1">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="arw-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-acc"/></marker>
+  </defs>
+</svg>
+<header class="page-head">
+  <p class="kicker"><b>地形で読む日本史</b><span>出典・参考資料</span></p>
+  <h1>小笠原：東京なのに、なぜ飛行機で行けず船で24時間なのか</h1>
+  <p class="lead">小笠原の父島と母島は同じ東京都なのに、なぜ空港がなく、飛行機で行けないのか。本土との旅客の定期便は、竹芝から24時間かかる船だけです。</p>
+  <p class="lead">約985km離れた島の空港の計画は、1991年に国の計画に載ってから、兄島・時雨山・聟島・硫黄島・水上飛行機と候補が移り、いまは父島の洲崎で検討が続いています。世界自然遺産との関係、洲崎の地形、短い滑走路で飛べる機体、船を速くする計画、急患の搬送までを、地図と写真で見ていきます。</p>
+  <p class="meta"><span>資料 36 件</span><span><a href="https://youtu.be/f2zxqGoBFeg">YouTube で動画を見る</a></span></p>
+</header>
+
+<div class="flow">
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="no">01</span>参考にした資料</h2>
+    <p>動画の語りが述べた事実は、次の資料から取りました。</p>
+    <ol>
+      <li><a href="https://www.vill.ogasawara.tokyo.jp/access/">アクセス（小笠原村）</a></li>
+      <li><a href="https://www.ogasawarakaiun.co.jp/access/">乗り場案内（小笠原海運）</a></li>
+      <li><a href="https://www.ogasawarakaiun.co.jp/faq/">よくある質問 船や航海について（小笠原海運）</a></li>
+      <li><a href="https://www.gotokyo.org/jp/plan/getting-around/going-to-islands/index.html">東京の島々へは船や飛行機でアクセス（GO TOKYO）</a></li>
+      <li><a href="https://www.ogasawarakaiun.co.jp/faq/faq_island.html">よくある質問 島について（小笠原海運）</a></li>
+      <li><a href="https://www.vill.ogasawara.tokyo.jp/outline/">概要（小笠原村）</a></li>
+      <li><a href="https://www.mlit.go.jp/policy/shingikai/content/001603351.pdf">第100回小笠原諸島振興開発審議会 資料1「小笠原諸島の現状」（国土交通省、2023年4月4日）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/5712_R21222ogasawarakoukuurokentoujoukyou">小笠原航空路の検討状況について（東京都、令和2年12月22日）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/5695_201707kyougikaisiryou">第6回小笠原航空路協議会 次第・資料（東京都総務局、平成29年7月27日）</a></li>
+      <li><a href="https://www.kouwan.metro.tokyo.lg.jp/jigyo/09ritouR5.pdf">港湾局事業概要 第9章「島しょ等の港湾・漁港・空港・海岸」（東京都港湾局）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/20240722_13koukuurokyougikai_shiryou">第13回小笠原航空路協議会 資料（東京都総務局、令和6年7月22日）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/202450725_14koukuurokyougikai_shiryou">第14回小笠原航空路協議会 資料（東京都総務局、令和7年7月25日）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/20250725_14koukuurokyougikai_gijigaiyou">第14回小笠原航空路協議会 議事概要（東京都総務局、令和7年7月25日の会議）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/20260723_15koukuurokyougikai_shiryou-pdf">第15回小笠原航空路協議会 資料（東京都総務局、令和8年7月23日）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/20260723_15koukuurokyougikai_gijigaiyou-pdf">第15回小笠原航空路協議会 議事概要（東京都総務局、令和8年7月23日の会議）</a></li>
+      <li><a href="https://vldb.gsi.go.jp/sokuchi/surveycalc/surveycalc/bl2st_calc.pl?outputType=json&amp;ellipsoid=GRS80&amp;latitude1=35.689629&amp;longitude1=139.691772&amp;latitude2=27.071243&amp;longitude2=142.20961">距離と方位角の計算 東京都庁から父島まで（国土地理院 測量計算サイト）</a></li>
+      <li><a href="https://vldb.gsi.go.jp/sokuchi/surveycalc/surveycalc/bl2st_calc.pl?outputType=json&amp;ellipsoid=GRS80&amp;latitude1=35.689629&amp;longitude1=139.691772&amp;latitude2=31.560066&amp;longitude2=130.558212">距離と方位角の計算 東京都庁から鹿児島県庁まで（国土地理院 測量計算サイト）</a></li>
+      <li><a href="https://www.mlit.go.jp/koku/15_bf_000310.html">空港一覧（国土交通省 航空局）</a></li>
+      <li><a href="https://vldb.gsi.go.jp/sokuchi/surveycalc/surveycalc/bl2st_calc.pl?outputType=json&amp;ellipsoid=GRS80&amp;latitude1=35.689629&amp;longitude1=139.691772&amp;latitude2=33.120907&amp;longitude2=139.766235">距離と方位角の計算 東京都庁から八丈島の大賀郷まで（国土地理院 測量計算サイト）</a></li>
+      <li><a href="https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qf0001.pdf">住民基本台帳による東京都の世帯と人口 令和8年1月（東京都 総務局統計部）</a></li>
+      <li><a href="https://www.post.japanpost.jp/cgi-zip/zipcode.php?zip=1002101">郵便番号検索 100-2101（日本郵便）</a></li>
+      <li><a href="https://www.post.japanpost.jp/cgi-zip/zipcode.php?zip=1002211">郵便番号検索 100-2211（日本郵便）</a></li>
+      <li><a href="https://www.post.japanpost.jp/cgi-zip/zipcode.php?zip=1000001">郵便番号検索 100-0001（日本郵便）</a></li>
+      <li><a href="https://www.post.japanpost.jp/cgi-zip/zipcode.php?zip=1001401">郵便番号検索 100-1401（日本郵便）</a></li>
+      <li><a href="https://www.ogasawaraclinic.jp/pdf/r8gaiyou.pdf">小笠原村の医療〔令和８年度版〕（小笠原村医療課）</a></li>
+      <li><a href="https://www.vill.ogasawara.tokyo.jp/outline_development/">沿革（小笠原村）</a></li>
+      <li><a href="https://www.vill.ogasawara.tokyo.jp/outline_historydays/">当時の様子（小笠原村）</a></li>
+      <li><a href="https://www.ogasawarakaiun.co.jp/company/">会社案内（小笠原海運）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/5685_200804kyougikaisiryou">第1回小笠原航空路協議会 次第・資料（東京都総務局、平成20年4月9日）</a></li>
+      <li><a href="https://www.vill.ogasawara.tokyo.jp/heritage/">世界自然遺産 小笠原諸島（小笠原村）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/05gyousei/sinkou/ogasawara/031220_worldheritagecommittee_report.pdf">世界遺産委員会への報告について（東京都、令和3年12月20日）</a></li>
+      <li><a href="https://www.mlit.go.jp/policy/shingikai/content/002021502.pdf">第105回小笠原諸島振興開発審議会 議事録（国土交通省、令和8年7月17日の会議）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/5707_20230719_12koukuurokyougikai_shiryou">第12回小笠原航空路協議会 資料（東京都総務局、令和5年7月19日）</a></li>
+      <li><a href="https://www.mlit.go.jp/policy/shingikai/content/001900193.pdf">第104回小笠原諸島振興開発審議会 資料1-1「令和６年度 小笠原諸島の振興開発に関して講じた施策」（国土交通省）</a></li>
+      <li><a href="https://www.mlit.go.jp/kisha/kisha05/10/101109_.html">小笠原ＴＳＬ運航事業に対する支援について（国土交通省 海事局、平成17年11月9日）</a></li>
+      <li><a href="https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/r080716_ogasawara_press">第15回小笠原航空路協議会の開催について（東京都総務局、令和8年7月16日）</a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="no">02</span>クレジット</h2>
+    <ul>
+      <li>音声: VOICEPEAK 女性1</li>
+      <li>地図: © OpenStreetMap contributors <a href="https://www.openstreetmap.org/copyright">https://www.openstreetmap.org/copyright</a></li>
+      <li>地図: Natural Earth</li>
+      <li>写真: Ogasawara Maru 3rd JAPAN at port of Tokyo 20170305 / Ootahara（CC0） <a href="https://commons.wikimedia.org/wiki/File:Ogasawara_Maru_3rd_JAPAN_at_port_of_Tokyo_20170305.jpg">https://commons.wikimedia.org/wiki/File:Ogasawara_Maru_3rd_JAPAN_at_port_of_Tokyo_20170305.jpg</a></li>
+      <li>写真: Ogasawara Maru 3rd JAPAN at Chichijima 20160918 at pier / Ootahara（CC0）※ <a href="https://commons.wikimedia.org/wiki/File:Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160918_at_pier.jpg">https://commons.wikimedia.org/wiki/File:Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160918_at_pier.jpg</a></li>
+      <li>写真: Say good-by to Ogasawara Maru 3rd JAPAN at Chichijima 20160918 / Ootahara（CC0） <a href="https://commons.wikimedia.org/wiki/File:Say_good-by_to_Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160918.jpg">https://commons.wikimedia.org/wiki/File:Say_good-by_to_Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160918.jpg</a></li>
+      <li>写真: Chichijima ISS002 / NASA（パブリックドメイン）（明るさと色の濃さを調整した） <a href="https://commons.wikimedia.org/wiki/File:Chichijima_ISS002.JPG">https://commons.wikimedia.org/wiki/File:Chichijima_ISS002.JPG</a></li>
+      <li>写真: Port of Oki distant view / Yasu（CC BY-SA 3.0） <a href="https://commons.wikimedia.org/wiki/File:Port_of_Oki_distant_view.jpg">https://commons.wikimedia.org/wiki/File:Port_of_Oki_distant_view.jpg</a></li>
+      <li>イメージ: Muse（写真と地図のほかの絵は、場面を説明するためのイメージです）</li>
+      <li>写真: Hachijojima airports aerial shoot / ブルーノ・プラス（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Hachijojima_airports_aerial_shoot.jpg">https://commons.wikimedia.org/wiki/File:Hachijojima_airports_aerial_shoot.jpg</a></li>
+      <li>写真: Iwo Island airfield aerial photograph 2022 / 国土交通省（国土画像情報（カラー空中写真）を基に作成、2022年撮影）（CC BY 4.0） <a href="https://commons.wikimedia.org/wiki/File:Iwo_Island_airfield_aerial_photograph_2022.jpg">https://commons.wikimedia.org/wiki/File:Iwo_Island_airfield_aerial_photograph_2022.jpg</a></li>
+      <li>写真: Ogawasara-titizima-omura / Kansai-good（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Ogawasara-titizima-omura.jpg">https://commons.wikimedia.org/wiki/File:Ogawasara-titizima-omura.jpg</a></li>
+      <li>写真: Hahajima maru 3rd 20160916 at port of Hahajima / Ootahara（CC0） <a href="https://commons.wikimedia.org/wiki/File:Hahajima_maru_3rd_20160916_at_port_of_Hahajima.jpg">https://commons.wikimedia.org/wiki/File:Hahajima_maru_3rd_20160916_at_port_of_Hahajima.jpg</a></li>
+      <li>写真: Oshima airport aerial-photo / tdk（CC BY-SA 3.0）※ <a href="https://commons.wikimedia.org/wiki/File:Oshima_airport_aerial-photo.jpg">https://commons.wikimedia.org/wiki/File:Oshima_airport_aerial-photo.jpg</a></li>
+      <li>写真: Map of the Bonin Islands (14613517275) / 林子平（画像: UBC Library）（パブリックドメイン） <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_Bonin_Islands_(14613517275).jpg">https://commons.wikimedia.org/wiki/File:Map_of_the_Bonin_Islands_(14613517275).jpg</a></li>
+      <li>写真: Chichijima - panoramio (9) / Kaz Ish（CC BY-SA 3.0）※ <a href="https://commons.wikimedia.org/wiki/File:Chichijima_-_panoramio_(9).jpg">https://commons.wikimedia.org/wiki/File:Chichijima_-_panoramio_(9).jpg</a></li>
+      <li>写真: Mandarina ponderosa from Hahajima, Ogasawara (Bonin) Islands / Angusdavison（CC BY-SA 4.0）（明るさとコントラストを上げた） <a href="https://commons.wikimedia.org/wiki/File:Mandarina_ponderosa_from_Hahajima%2C_Ogasawara_(Bonin)_Islands.jpg">https://commons.wikimedia.org/wiki/File:Mandarina_ponderosa_from_Hahajima%2C_Ogasawara_(Bonin)_Islands.jpg</a></li>
+      <li>写真: Anisima / タクナワン（CC0） <a href="https://commons.wikimedia.org/wiki/File:Anisima.jpg">https://commons.wikimedia.org/wiki/File:Anisima.jpg</a></li>
+      <li>標高: 地理院タイル（標高タイル（基盤地図情報数値標高モデル））を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>写真: Melastoma tetramerum - Shinjuku Gyo-en Greenhouse - Tokyo, Japan - DSC05904 / Daderot（CC0） <a href="https://commons.wikimedia.org/wiki/File:Melastoma_tetramerum_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05904.jpg">https://commons.wikimedia.org/wiki/File:Melastoma_tetramerum_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05904.jpg</a></li>
+      <li>写真: Ogasawara Islands, Tokyo, Japan / Anagounagi（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Ogasawara_Islands%2C_Tokyo%2C_Japan.jpg">https://commons.wikimedia.org/wiki/File:Ogasawara_Islands%2C_Tokyo%2C_Japan.jpg</a></li>
+      <li>写真: Susaki Airfield Ruins / ブルーノ・プラス（CC BY-SA 4.0）（重機とトラックの会社名とナンバープレートをぼかした） <a href="https://commons.wikimedia.org/wiki/File:Susaki_Airfield_Ruins.jpg">https://commons.wikimedia.org/wiki/File:Susaki_Airfield_Ruins.jpg</a></li>
+      <li>写真: Inland, Mukojima / -1g（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:Inland%2C_Mukojima.jpg">https://commons.wikimedia.org/wiki/File:Inland%2C_Mukojima.jpg</a></li>
+      <li>写真: Io-to ISS049-E-1168 / NASA Johnson Space Center（Earth Science and Remote Sensing Unit）（パブリックドメイン） <a href="https://commons.wikimedia.org/wiki/File:Io-to_ISS049-E-1168.jpg">https://commons.wikimedia.org/wiki/File:Io-to_ISS049-E-1168.jpg</a></li>
+      <li>写真: 小笠原東町 / 誾千代（CC BY-SA 4.0）※ <a href="https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%AC%A0%E5%8E%9F%E6%9D%B1%E7%94%BA.jpg">https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%AC%A0%E5%8E%9F%E6%9D%B1%E7%94%BA.jpg</a></li>
+      <li>写真: Village Hall of Ogasawara, Tokyo, Japan / Yasu（CC BY-SA 3.0）※ <a href="https://commons.wikimedia.org/wiki/File:Village_Hall_of_Ogasawara%2C_Tokyo%2C_Japan.jpg">https://commons.wikimedia.org/wiki/File:Village_Hall_of_Ogasawara%2C_Tokyo%2C_Japan.jpg</a></li>
+      <li>写真: Ogasawara minamijima / ブルーノ・プラス（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:Ogasawara_minamijima.jpg">https://commons.wikimedia.org/wiki/File:Ogasawara_minamijima.jpg</a></li>
+      <li>写真: Chichijima - panoramio (6) / Kaz Ish（CC BY-SA 3.0）※ <a href="https://commons.wikimedia.org/wiki/File:Chichijima_-_panoramio_(6).jpg">https://commons.wikimedia.org/wiki/File:Chichijima_-_panoramio_(6).jpg</a></li>
+      <li>空中写真: 地理院タイル（全国最新写真（シームレス））を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>写真: Pandanus boninensis Oogamiyama-park Chichijima Ogasawara Japan / Ootahara（CC0） <a href="https://commons.wikimedia.org/wiki/File:Pandanus_boninensis_Oogamiyama-park_Chichijima_Ogasawara_Japan.jpg">https://commons.wikimedia.org/wiki/File:Pandanus_boninensis_Oogamiyama-park_Chichijima_Ogasawara_Japan.jpg</a></li>
+      <li>写真: Pteropus pselaphon naturalist67279 / 松井 淳（naturalist67279）（CC0） <a href="https://commons.wikimedia.org/wiki/File:Pteropus_pselaphon_naturalist67279.jpg">https://commons.wikimedia.org/wiki/File:Pteropus_pselaphon_naturalist67279.jpg</a></li>
+      <li>写真: Cellana mazatlandica 001 / Jan Delsing（パブリックドメイン） <a href="https://commons.wikimedia.org/wiki/File:Cellana_mazatlandica_001.jpg">https://commons.wikimedia.org/wiki/File:Cellana_mazatlandica_001.jpg</a></li>
+      <li>写真: Kominato Beach that I looked at from the Nakayama Pass in Chichijima Island,Ogasawara,Tokyo,Japan / Ootahara（CC0） <a href="https://commons.wikimedia.org/wiki/File:Kominato_Beach_that_I_looked_at_from_the_Nakayama_Pass_in_Chichijima_Island%2COgasawara%2CTokyo%2CJapan.jpg">https://commons.wikimedia.org/wiki/File:Kominato_Beach_that_I_looked_at_from_the_Nakayama_Pass_in_Chichijima_Island%2COgasawara%2CTokyo%2CJapan.jpg</a></li>
+      <li>写真: AW609 at Dubai Airshow 2021 / Mztourist（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:AW609_at_Dubai_Airshow_2021.jpg">https://commons.wikimedia.org/wiki/File:AW609_at_Dubai_Airshow_2021.jpg</a></li>
+      <li>写真: AgustaWestland AW609 / Calibrux（CC BY-SA 4.0） <a href="https://commons.wikimedia.org/wiki/File:AgustaWestland_AW609.jpg">https://commons.wikimedia.org/wiki/File:AgustaWestland_AW609.jpg</a></li>
+      <li>写真: Ogasawara Maru 3rd JAPAN at Chichijima 20160915 / Ootahara（CC0）※ <a href="https://commons.wikimedia.org/wiki/File:Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160915.jpg">https://commons.wikimedia.org/wiki/File:Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160915.jpg</a></li>
+      <li>写真: 2nd class passengers room of Ogasawara Maru 3rd JAPAN at Chichijima 20160915 / Ootahara（CC0） <a href="https://commons.wikimedia.org/wiki/File:2nd_class_passengers_room_of_Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160915.jpg">https://commons.wikimedia.org/wiki/File:2nd_class_passengers_room_of_Ogasawara_Maru_3rd_JAPAN_at_Chichijima_20160915.jpg</a></li>
+      <li>写真: Ogasawaraclinic-Hahajima / RJD（CC BY 3.0）（車のナンバープレートをぼかした） <a href="https://commons.wikimedia.org/wiki/File:Ogasawaraclinic-Hahajima.JPG">https://commons.wikimedia.org/wiki/File:Ogasawaraclinic-Hahajima.JPG</a></li>
+      <li>写真: Villagers see off Ogasawara Maru / Yasu（CC BY-SA 3.0） <a href="https://commons.wikimedia.org/wiki/File:Villagers_see_off_Ogasawara_Maru.jpg">https://commons.wikimedia.org/wiki/File:Villagers_see_off_Ogasawara_Maru.jpg</a></li>
+      <li>ライセンス: CC0 <a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a></li>
+      <li>ライセンス: CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0/">https://creativecommons.org/licenses/by-sa/3.0/</a></li>
+      <li>ライセンス: CC BY-SA 4.0 <a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a></li>
+      <li>ライセンス: CC BY 4.0 <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></li>
+      <li>ライセンス: CC BY 3.0 <a href="https://creativecommons.org/licenses/by/3.0/">https://creativecommons.org/licenses/by/3.0/</a></li>
+      <li>写真はすべて切り抜き・拡大縮小をし、文字を重ねて使用（※は明るさも調整）</li>
+    </ul>
+  </section>
+
+  <p class="fine">資料の内容は、それぞれの公開元のページで確かめられます。リンク先が変わったときは、このページを直します。</p>
+</div>
+</div>
+</body>
+</html>
