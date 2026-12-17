@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<title>成田空港へ、線路が2本並ぶのになぜJRも京成も単線？｜出典・参考資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 出典：デジタル庁デザインシステム https://design.digital.go.jp/dads/ （@digital-go-jp/design-tokens 2.0.1, MIT。役割の割り当て・ダークの段階・読み物の寸法は独自に編集） */
+/* ---------- tokens: light (ratios against --bg #FFFFFF; text >= 4.5:1 at every size, inks also on their tint) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;            /* white — --ds-paper */
+  --surface:#F2F2F2;       /* solid-gray-50 — --ds-surface */
+  --text:#1A1A1A;          /* solid-gray-900 17.40 — --ds-ink */
+  --text-muted:#4D4D4D;    /* solid-gray-700 8.45, on surface 7.55 — --ds-ink-2 */
+  --text-subtle:#666666;   /* solid-gray-600 5.74, on surface 5.13 */
+  --line:#CCCCCC;          /* solid-gray-200 — --ds-rule, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.00, on surface 3.58 */
+  --cat-1:#0031D8; --cat-1-bg:#E8F1FE;  /* blue-800 8.64 (--ds-accent), on blue-50 7.59 */
+  --cat-2:#115A36; --cat-2-bg:#E6F5EC;  /* green-900 8.27, on green-50 7.34 */
+  --cat-3:#6E5600; --cat-3-bg:#FBF5E0;  /* yellow-1100 7.01, on yellow-50 6.43 */
+  --cat-4:#8B008B; --cat-4-bg:#F3E5F4;  /* magenta-900 8.50, on magenta-50 7.01 */
+  --caution:#AC3E00; --caution-bg:#FFEEE2; /* orange-900 6.10, on orange-50 5.40 (--ds-warn orange-800 is 4.29 there) */
+  --accent:var(--cat-1); --accent-bg:var(--cat-1-bg);
+
+  /* DADS: Noto Sans JP in 400/700 for Japanese and English alike; local Noto Sans CJK JP / Hiragino as fallback */
+  --font-body:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","Noto Sans Mono","SF Mono",Menlo,Consolas,monospace;
+  /* DADS type steps: 14 floor, 16/17 body, 18 lead, 20/22 h3, 28/32 h2, 36/45 h1 (larger steps from 768px) */
+  --fs-caption:.875rem; --fs-small:.875rem; --fs-body:1.0625rem; --fs-lead:1.125rem;
+  --fs-h3:1.25rem; --fs-h2:1.75rem; --fs-h1:2.25rem;
+  --lh-body:1.75; --lh-tight:1.4; --flow:16px;
+  /* DADS 8px spacing base; radii are DADS --border-radius-8 / -4, for code and focus only */
+  --measure:40rem; --section-gap:64px; --radius:8px; --radius-sm:4px; --fig-max:460px;
+}
+/* ---------- tokens: dark (DADS primitives; ratios against --bg #1A1A1A, inks also on their tint) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1A1A; --surface:#333333;
+    --text:#F2F2F2; --text-muted:#CCCCCC; --text-subtle:#B3B3B3;
+    --line:#4D4D4D; --line-strong:#7F7F7F;
+    --cat-1:#9DB7F9; --cat-1-bg:#000060;
+    --cat-2:#71C598; --cat-2-bg:#032213;
+    --cat-3:#EBB700; --cat-3-bg:#604B00;
+    --cat-4:#FF8EFF; --cat-4-bg:#3B003B;
+    --caution:#FFA66D; --caution-bg:#541E00;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1A1A;            /* solid-gray-900 */
+  --surface:#333333;       /* solid-gray-800 */
+  --text:#F2F2F2;          /* solid-gray-50 15.55, on surface 11.29 */
+  --text-muted:#CCCCCC;    /* solid-gray-200 10.84, on surface 7.87 */
+  --text-subtle:#B3B3B3;   /* solid-gray-300 8.30, on surface 6.03 */
+  --line:#4D4D4D;          /* solid-gray-700 2.06, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.35, on surface 3.16 */
+  --cat-1:#9DB7F9; --cat-1-bg:#000060;  /* blue-300 8.76, on blue-1200 9.05 */
+  --cat-2:#71C598; --cat-2-bg:#032213;  /* green-300 8.41, on green-1200 8.17 */
+  --cat-3:#EBB700; --cat-3-bg:#604B00;  /* yellow-500 9.37, on yellow-1200 4.52 */
+  --cat-4:#FF8EFF; --cat-4-bg:#3B003B;  /* magenta-300 8.76, on magenta-1200 8.46 */
+  --caution:#FFA66D; --caution-bg:#541E00; /* orange-300 9.06, on orange-1200 6.99 */
+}
+:root[data-theme="light"]{color-scheme:light}
+/* page accent: pick one category per page */
+.acc-1{--accent:var(--cat-1);--accent-bg:var(--cat-1-bg)}
+.acc-2{--accent:var(--cat-2);--accent-bg:var(--cat-2-bg)}
+.acc-3{--accent:var(--cat-3);--accent-bg:var(--cat-3-bg)}
+.acc-4{--accent:var(--cat-4);--accent-bg:var(--cat-4-bg)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 16px;background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:var(--fs-body);line-height:var(--lh-body);line-break:strict;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+:lang(en){--lh-body:1.7;--lh-tight:1.3;--measure:38rem}
+.page{max-width:var(--measure);margin:0 auto;padding-block:40px 96px;counter-reset:fig}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance;margin:0;font-weight:700;font-feature-settings:"palt"}
+:lang(ja) :is(h1,h2,h3,.lead,figcaption){word-break:auto-phrase}
+h1{font-size:var(--fs-h1);letter-spacing:.01em}
+h2{font-size:var(--fs-h2);scroll-margin-top:24px}
+h3{font-size:var(--fs-h3);scroll-margin-top:24px}
+p,ul,ol,dl,figure,table,pre,blockquote{margin:0}
+p{text-wrap:pretty}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:8px}
+li::marker{color:var(--text-subtle)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+strong{font-weight:700}
+small,.small{font-size:var(--fs-small)}
+/* inline code follows its context size but never drops under the 14px floor */
+code,kbd{font-family:var(--font-mono);font-size:max(.875em,var(--fs-small));background:var(--surface);border-radius:var(--radius-sm);padding:.1em .35em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- vertical flow ---------- */
+.page-head>*+*,section>*+*,.flow>*+*{margin-top:var(--flow)}
+.flow>*+section,.flow>section+*{margin-top:var(--section-gap)}
+section>h2+*{margin-top:16px}
+section>*+h3{margin-top:32px}
+section>h3+*{margin-top:8px}
+section>*+.fig,section>.fig+*,section>*+.tbl,section>.tbl+*{margin-top:32px}
+
+/* ---------- page head ---------- */
+.page-head{padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:0 16px}
+.kicker b{color:var(--accent)}
+.lead{font-size:var(--fs-lead);color:var(--text-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:.02em}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:.12em}
+.flow{margin-top:40px}
+
+/* ---------- section number ---------- */
+h2 .no{display:block;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* ---------- toc (この章で分かること) ---------- */
+.toc{border-block:1px solid var(--line);padding-block:16px}
+.toc .label,.aside .label,.summary .label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em}
+.toc .label{color:var(--accent);margin-bottom:8px}
+.toc ul,.toc ol{margin:0}
+
+/* ---------- asides ---------- */
+/* asides are not interactive: square corners (DADS radii stay on code and focus) */
+.aside{padding:16px 24px;font-size:1rem;display:grid;gap:8px}
+.note{background:var(--surface)}
+.note .label{color:var(--text-muted)}
+.analogy{background:var(--accent-bg)}
+.analogy .label{color:var(--accent)}
+.caution{background:var(--caution-bg);box-shadow:inset 3px 0 0 var(--caution)}
+.caution .label{color:var(--caution)}
+.aside-quiet{border:1px dashed var(--line-strong)}
+.aside-quiet .label{color:var(--text-muted)}
+.tag{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;border:1px solid var(--line-strong);padding:0 .4em;margin-right:.4em;white-space:nowrap}
+
+/* ---------- figures ---------- */
+.fig{counter-increment:fig;display:grid;gap:16px}
+.fig svg{display:block;width:100%;max-width:var(--fig-max);height:auto;margin-inline:auto;overflow:visible}
+.fig.is-wide svg{max-width:100%}
+.fig figcaption{font-size:var(--fs-small);color:var(--text-muted);line-height:1.75;text-wrap:pretty}
+.fig figcaption::before{content:"図" counter(fig) "　";font-weight:700;color:var(--text)}
+:lang(en) .fig figcaption::before{content:"Fig. " counter(fig) "  "}
+.only-wide{display:none!important}
+@media (min-width:600px){.only-wide{display:block!important}.only-narrow{display:none!important}}
+/* svg vocabulary: text */
+.fig svg text{font-family:var(--font-body);font-size:16px;fill:var(--text)}
+.fig svg .t-sm{font-size:14px;fill:var(--text-muted)}
+.fig svg .t-hd{font-size:17px;font-weight:700}
+.fig svg .t-acc{fill:var(--accent)}
+.fig svg .t-c1{fill:var(--cat-1)} .fig svg .t-c2{fill:var(--cat-2)} .fig svg .t-c3{fill:var(--cat-3)} .fig svg .t-c4{fill:var(--cat-4)}
+/* svg vocabulary: shapes */
+.fig svg .node{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.fig svg .node-soft{fill:var(--surface);stroke:none}
+.fig svg .node-plan{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:5 4}
+.fig svg .node-acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.75}
+.fig svg .node-c1{fill:var(--cat-1-bg);stroke:var(--cat-1);stroke-width:1.5}
+.fig svg .node-c2{fill:var(--cat-2-bg);stroke:var(--cat-2);stroke-width:1.5}
+.fig svg .node-c3{fill:var(--cat-3-bg);stroke:var(--cat-3);stroke-width:1.5}
+.fig svg .node-c4{fill:var(--cat-4-bg);stroke:var(--cat-4);stroke-width:1.5}
+.fig svg .zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.fig svg .zone-soft{fill:var(--surface);stroke:none}
+.fig svg .bar{fill:var(--line-strong)}
+.fig svg .bar-acc{fill:var(--accent)}
+.fig svg .dot{fill:var(--text-muted)}
+.fig svg .f-acc{fill:var(--accent)}
+.fig svg .f-c1{fill:var(--cat-1)} .fig svg .f-c2{fill:var(--cat-2)} .fig svg .f-c3{fill:var(--cat-3)} .fig svg .f-c4{fill:var(--cat-4)}
+/* svg vocabulary: lines (arrowheads come from the shared #arw / #arw-acc markers) */
+.fig svg .ln{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+.fig svg .ln-acc{fill:none;stroke:var(--accent);stroke-width:2}
+.fig svg .ln-dash{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.fig svg .ln-base{fill:none;stroke:var(--text);stroke-width:1.5}
+.ah{fill:var(--text-muted)} .ah-acc{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border-block:1.5px solid var(--text)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0}
+th{font-size:var(--fs-caption);font-weight:700;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--line-strong)}
+td{border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th:last-child,td:last-child{padding-right:0}
+td.key{font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- terms, steps, code ---------- */
+dl.terms{display:grid;gap:0}
+dl.terms dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+dl.terms dt:first-child{border-top:0;padding-top:0}
+dl.terms dd{margin:0 0 16px;color:var(--text-muted);font-size:1rem}
+ol.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.5em;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.2em;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-small);
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.75em;height:1.75em;display:grid;place-items:center;line-height:1}
+pre{white-space:pre;background:var(--surface);border-radius:var(--radius);padding:16px;overflow-x:auto;font-size:var(--fs-small);line-height:1.7}
+pre code{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:inherit;white-space:pre}
+blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(--text-muted)}
+
+/* ---------- dialogue (mentor on the left, learner on the right) ---------- */
+.dialog{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.line .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-small);font-weight:700;line-height:1;letter-spacing:0}
+/* bubbles are not interactive: square, the side and the tint say who speaks */
+.line .say{justify-self:start;max-width:34rem;padding:8px 16px;display:grid;gap:8px}
+.line .say>p{margin:0}
+.line.mentor .who{background:var(--accent);color:var(--bg)}
+.line.mentor .say{background:var(--accent-bg)}
+.line.learner{grid-template-columns:minmax(0,1fr) 32px}
+.line.learner .who{grid-column:2;grid-row:1;border:1.5px solid var(--line-strong);color:var(--text-muted);background:var(--bg)}
+.line.learner .say{grid-column:1;grid-row:1;justify-self:end;background:var(--surface)}
+.line .say pre{margin-top:0}
+.stage{font-size:var(--fs-small);color:var(--text-muted);font-style:italic;text-align:center;text-wrap:balance}
+:lang(ja) .stage{font-style:normal} /* DADS: no italics in Japanese */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- ending ---------- */
+.summary{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:8px}
+.summary .label{color:var(--accent)}
+.summary ol,.summary ul{margin:0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-small)}
+.pager a{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.pager a span{font-size:var(--fs-caption);color:var(--text-muted)}
+.pager a b{text-decoration:underline;text-underline-offset:.2em}
+.pager .next{margin-left:auto;text-align:right}
+.fine{font-size:var(--fs-caption);color:var(--text-subtle);line-height:1.7}
+
+@media (min-width:768px){
+  :root{--fs-h3:1.375rem;--fs-h2:2rem;--fs-h1:2.8125rem}
+}
+@media (max-width:480px){
+  :root{--fs-body:1rem;--fs-lead:1.0625rem;--section-gap:48px}
+  .aside{padding:16px}
+  td.key{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page acc-1">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="arw-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-acc"/></marker>
+  </defs>
+</svg>
+<header class="page-head">
+  <p class="kicker"><b>地形で読む日本史</b><span>出典・参考資料</span></p>
+  <h1>成田空港へ、線路が2本並ぶのになぜJRも京成も単線？</h1>
+  <p class="lead">成田空港へ向かうJRと京成の線路は、なぜ2本並んでいても単線なのでしょうか。<br>成田エクスプレスとスカイライナーは、どこで帰りの列車とすれ違えるのでしょうか。</p>
+  <p class="meta"><span>資料 54 件</span><!-- video-link --></p>
+</header>
+
+<div class="flow">
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="no">01</span>参考にした資料</h2>
+    <p>動画の語りが述べた事実は、次の資料から取りました。</p>
+    <ol>
+      <li><a href="https://www.mlit.go.jp/koku/content/001893815.pdf">今後の成田空港施設の機能強化に関する検討会 中間とりまとめ 参考資料（2025年6月5日）（国土交通省航空局）</a></li>
+      <li><a href="https://timetables.jreast.co.jp/2612/train/030/031131.html">成田エクスプレス1号 時刻詳細（2026年12月）（JR東日本）</a></li>
+      <li><a href="https://timetables.jreast.co.jp/2612/train/025/029041.html">成田エクスプレス2号 時刻詳細（2026年12月・平日）（JR東日本）</a></li>
+      <li><a href="https://www.jreast.co.jp/multi/nex/">成田エクスプレス運行エリア（閲覧版）（JR東日本）</a></li>
+      <li><a href="https://jtsb.mlit.go.jp/railway/rep-inci/RI2020-2-1.pdf#page=13">鉄道重大インシデント調査報告書 RI2020-2 I 南海電気鉄道株式会社 住ノ江検車区（RI2020-2-1・2020年11月26日）（運輸安全委員会）</a></li>
+      <li><a href="https://www.westjr.co.jp/press/article/items/250722_00_press_Kansaikukorenrakukyo_Goudokunren.pdf">関西空港連絡橋でJR西日本・南海電鉄合同訓練を実施しました（2025年7月22日）（西日本旅客鉄道・南海電気鉄道）</a></li>
+      <li><a href="https://www.westjr.co.jp/press/article/2026/09/14/items/260914_00_pres_kanku_kunren.pdf">関西国際空港連絡橋でJR西日本・南海電鉄合同訓練を実施しました（2026年9月14日）（西日本旅客鉄道・南海電気鉄道）</a></li>
+      <li><a href="https://www.nra36.co.jp/img/company-profile.pdf">会社案内パンフレット（2026年4月15日掲載告知・全2頁）（成田高速鉄道アクセス）</a></li>
+      <li><a href="https://www.mlit.go.jp/koku/content/001875594.pdf">第2回 今後の成田空港施設の機能強化に関する検討会 説明資料（2025年3月14日）（成田国際空港）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable.php">スカイライナー時刻表（2026年11月21日改正・平日）（京成電鉄）</a></li>
+      <li><a href="https://www.narita-airport.jp/ja/access/train/">電車（閲覧時点）（成田国際空港）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/144.pdf">駅構内図 空港第2ビル駅（2020年3月31日）（京成電鉄）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/liner.php">モーニングライナー・イブニングライナー（2026年11月21日改正・平日）（京成電鉄）</a></li>
+      <li><a href="https://www.mlit.go.jp/koku/content/002011738.pdf">今後の成田空港施設の機能強化に関する検討会 最終とりまとめ（2026年7月6日・13日修正）（国土交通省）</a></li>
+      <li><a href="https://www.jreast.co.jp/estation/stations/611.html">駅の情報 空港第2ビル駅（閲覧時点）（JR東日本）</a></li>
+      <li><a href="https://www.mlit.go.jp/common/001183320.pdf">青函共用走行区間の高速化に関する技術的な検討について（2017年4月27日・印刷8頁）（国土交通省掲載・京成電鉄）</a></li>
+      <li><a href="https://www.narita-kousoku.jp/">事業概要・沿革（閲覧時点）（成田空港高速鉄道）</a></li>
+      <li><a href="https://www.jreast.co.jp/map/pdf/map_tokyo.pdf">東京近郊路線図（閲覧版）（JR東日本）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf">路線図・ライナー停車駅のご案内（2025年4月1日現在）（京成電鉄）</a></li>
+      <li><a href="https://www.nra36.co.jp/business/level.html">最高時速160km走行を支える世界最高水準の技術（閲覧時点）（成田高速鉄道アクセス）</a></li>
+      <li><a href="https://www.mlit.go.jp/common/001968198.pdf">鉄道に関する技術上の基準を定める省令等の解釈基準（2026年3月31日版）（国土交通省）</a></li>
+      <li><a href="https://wwwtb.mlit.go.jp/chubu/tetsudou/yougo.html">鉄道用語集 軌間（閲覧版）（国土交通省 中部運輸局）</a></li>
+      <li><a href="https://jtsb.mlit.go.jp/bunseki-kankoubutu/jtsbannualreport/annualreport_2019/annualreport2019_pdf/06_annual2019-1st.pdf">運輸安全委員会年報2019 第1章（印刷54〜55頁）（運輸安全委員会）</a></li>
+      <li><a href="https://www.mlit.go.jp/jtsb/railkankoku/railway-iken4_20180628.pdf">運委参第43号（2018年6月28日）（運輸安全委員会）</a></li>
+      <li><a href="https://report.jbaudit.go.jp/org/s57/1982-s57-0297-0.htm">成田新幹線の建設工事として施行した空港駅施設等について（1982年度決算検査報告）（会計検査院）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/107113830X02019730710/88">新谷運輸大臣答弁（1973年7月10日・88）（国会会議録）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/107703830X01219760519/207">篠原鉄道建設公団総裁答弁（1976年5月19日・207）（国会会議録）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/tetudou/accessj/higashi-narita.php">東成田駅の情報（閲覧時点）（京成電鉄）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/keisei_museum/history/index4.html">京成電鉄の歴史 1978年の項（京成電鉄）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/keisei_museum/history/index5.html">京成電鉄の歴史 1991年の項（京成電鉄）</a></li>
+      <li><a href="https://www.city.narita.chiba.jp/environment/page000300.html">成田新高速鉄道・主な経緯（2016年9月23日）（成田市）</a></li>
+      <li><a href="https://www.mlit.go.jp/common/001117507.pdf">空港・新幹線駅へのアクセス改善について（資料2）（国土交通省）</a></li>
+      <li><a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target2/1983%E5%B9%B446%E5%8F%B7/1983%E5%B9%B4_046%E5%8F%B7_%E3%80%8C%E7%A9%BA%E6%B8%AF%E9%96%A2%E4%BF%82%E8%BC%B8%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf">空港関係輸送について（AIRPORT REVIEW 第46号・1983年）（京成電鉄企画室広報課長）</a></li>
+      <li><a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target2/1985%E5%B9%B455%E5%8F%B7/1985%E5%B9%B4_055%E5%8F%B7_%E3%80%8C%E4%BA%AC%E6%88%90%E7%B7%9A%E7%AD%89%E9%89%84%E9%81%93%E7%B3%BB%E8%BC%B8%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf">京成線等鉄道系輸送について（AIRPORT REVIEW 第55号・1985年）（京成電鉄企画室広報課長）</a></li>
+      <li><a href="https://www.keisei.co.jp/information/files/info/20180515_170305368041.pdf">東成田駅開業40周年記念資料（2018年5月15日）（京成電鉄）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/110714971X00719861122/13">橋本運輸大臣答弁（1986年11月22日・13）（国会会議録）</a></li>
+      <li><a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target3/1991%E5%B9%B478%E5%8F%B7/1991%E5%B9%B4_078%E5%8F%B7_%E3%80%8C%E9%89%84%E9%81%93%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AE%E6%95%B4%E5%82%99%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf">鉄道アクセスの整備について（AIRPORT REVIEW 第78号・1991年）（成田空港高速鉄道 総務部長）</a></li>
+      <li><a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target3/1988%E5%B9%B466%E5%8F%B7/1988%E5%B9%B4_066%E5%8F%B7_%E3%80%8C%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BF%83%EF%BC%8D%E7%A9%BA%E6%B8%AF%E9%96%93%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93%E6%A7%8B%E6%83%B3%E3%80%8D.pdf">東京都心・空港間高速鉄道構想（AIRPORT REVIEW 第66号・1988年）（運輸省運輸政策局）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/35">新東京国際空港公団 中島理事答弁（1989年3月24日・35）（国会会議録）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/33">運輸省 加藤鉄道業務課長答弁（1989年3月24日・33）（国会会議録）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/31">運輸省 加藤鉄道業務課長答弁（1989年3月24日・31）（国会会議録）</a></li>
+      <li><a href="https://www.jrtt.go.jp/construction/asset/achievement20220923.pdf">建設実績表 成田空港高速鉄道線（2022年9月23日版）（鉄道・運輸機構）</a></li>
+      <li><a href="https://www.mlit.go.jp/statistics/details/content/001977939.pdf">鉄軌道開業一覧（平成5年度以降・2026年1月1日現在）（国土交通省）</a></li>
+      <li><a href="https://www.jrtt.go.jp/construction/asset/constHowtoCostNarita.pdf">成田新高速鉄道線工事に係るコスト縮減について（2011年7月）（鉄道・運輸機構）</a></li>
+      <li><a href="https://www.nra36.co.jp/business/project.html">整備事業（閲覧時点）（成田高速鉄道アクセス）</a></li>
+      <li><a href="https://www.nra36.co.jp/rail_facility/teikyo.html">良質な鉄道施設の提供（閲覧時点）（成田高速鉄道アクセス）</a></li>
+      <li><a href="https://www.mlit.go.jp/common/001191184.pdf">共用走行区間の走行速度の引き上げについて（印刷4頁・京成電鉄資料より）（国土交通省掲載・京成電鉄）</a></li>
+      <li><a href="https://www.keisei.co.jp/keisei/corporate/ir/management/dl/d2-plan.pdf">中期経営計画 D2プラン（2025年5月21日）（京成電鉄）</a></li>
+      <li><a href="https://www.keisei.co.jp/information/files/info/20190408_174903836546.pdf">空港第2ビル駅のホームドア及び多機能トイレを使用開始しました（2019年4月8日）（京成電鉄・成田空港高速鉄道）</a></li>
+      <li><a href="https://www.keisei.co.jp/cms/files/keisei/MASTER/0110/jVxq6Fmk.pdf">ダイヤ改正告知（2026年11月21日実施）（京成電鉄）</a></li>
+      <li><a href="https://wwwtb.mlit.go.jp/kanto/content/000364615.pdf">鉄道一覧（2025年3月31日現在）（関東運輸局）</a></li>
+      <li><a href="https://www.keisei.co.jp/cms/files/keisei/MASTER/0110/7Dwv2UWA.pdf">設備投資計画（2026年5月20日）（京成電鉄）</a></li>
+      <li><a href="https://www.keisei.co.jp/cms/files/keisei/MASTER/0110/vIB0kcaq.pdf">成田湯川・空港第2ビル間の根古屋信号場（公表資料）（京成電鉄）</a></li>
+      <li><a href="https://www.jreast.co.jp/development/tech/pdf_29/Tech-29-55-58.pdf#page=4">LED形徐行信号機の視認性評価試験（JR EAST Technical Review No.29・2009年秋）（JR東日本）</a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="no">02</span>クレジット</h2>
+    <ul>
+      <li>音声: VOICEPEAK 女性1</li>
+      <li>地図: Natural Earth</li>
+      <li>図: 今後の成田空港施設の機能強化に関する検討会 中間とりまとめ 参考資料（2025年6月5日）（国土交通省航空局） <a href="https://www.mlit.go.jp/koku/content/001893815.pdf">https://www.mlit.go.jp/koku/content/001893815.pdf</a></li>
+      <li>図: 成田エクスプレス1号 時刻詳細（2026年12月）（JR東日本） <a href="https://timetables.jreast.co.jp/2612/train/030/031131.html">https://timetables.jreast.co.jp/2612/train/030/031131.html</a></li>
+      <li>図: 成田エクスプレス2号 時刻詳細（2026年12月・平日）（JR東日本） <a href="https://timetables.jreast.co.jp/2612/train/025/029041.html">https://timetables.jreast.co.jp/2612/train/025/029041.html</a></li>
+      <li>図: 会社案内パンフレット（2026年4月15日掲載告知・全2頁）（成田高速鉄道アクセス） <a href="https://www.nra36.co.jp/img/company-profile.pdf">https://www.nra36.co.jp/img/company-profile.pdf</a></li>
+      <li>図: 第2回 今後の成田空港施設の機能強化に関する検討会 説明資料（2025年3月14日）（成田国際空港） <a href="https://www.mlit.go.jp/koku/content/001875594.pdf">https://www.mlit.go.jp/koku/content/001875594.pdf</a></li>
+      <li>空中写真: 地理院タイル（全国最新写真（シームレス））を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>図: スカイライナー時刻表（2026年11月21日改正・平日）（京成電鉄） <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable.php">https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable.php</a></li>
+      <li>図: モーニングライナー・イブニングライナー（2026年11月21日改正・平日）（京成電鉄） <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/liner.php">https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/liner.php</a></li>
+      <li>図: 駅の情報 空港第2ビル駅（閲覧時点）（JR東日本） <a href="https://www.jreast.co.jp/estation/stations/611.html">https://www.jreast.co.jp/estation/stations/611.html</a></li>
+      <li>図: 今後の成田空港施設の機能強化に関する検討会 最終とりまとめ（2026年7月6日・13日修正）（国土交通省） <a href="https://www.mlit.go.jp/koku/content/002011738.pdf">https://www.mlit.go.jp/koku/content/002011738.pdf</a></li>
+      <li>図: 事業概要・沿革（閲覧時点）（成田空港高速鉄道） <a href="https://www.narita-kousoku.jp/">https://www.narita-kousoku.jp/</a></li>
+      <li>図: 路線図・ライナー停車駅のご案内（2025年4月1日現在）（京成電鉄） <a href="https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf">https://www.keisei.co.jp/keisei/tetudou/railmap/railmap_250401.pdf</a></li>
+      <li>図: 鉄道重大インシデント調査報告書 RI2020-2 I 南海電気鉄道株式会社 住ノ江検車区（RI2020-2-1・2020年11月26日）（運輸安全委員会） <a href="https://jtsb.mlit.go.jp/railway/rep-inci/RI2020-2-1.pdf#page=13">https://jtsb.mlit.go.jp/railway/rep-inci/RI2020-2-1.pdf#page=13</a></li>
+      <li>図: 関西空港連絡橋でJR西日本・南海電鉄合同訓練を実施しました（2025年7月22日）（西日本旅客鉄道・南海電気鉄道） <a href="https://www.westjr.co.jp/press/article/items/250722_00_press_Kansaikukorenrakukyo_Goudokunren.pdf">https://www.westjr.co.jp/press/article/items/250722_00_press_Kansaikukorenrakukyo_Goudokunren.pdf</a></li>
+      <li>図: 関西国際空港連絡橋でJR西日本・南海電鉄合同訓練を実施しました（2026年9月14日）（西日本旅客鉄道・南海電気鉄道） <a href="https://www.westjr.co.jp/press/article/2026/09/14/items/260914_00_pres_kanku_kunren.pdf">https://www.westjr.co.jp/press/article/2026/09/14/items/260914_00_pres_kanku_kunren.pdf</a></li>
+      <li>イメージ: 自作の模型イラスト（写真と地図のほかの絵は、場面を説明するためのイメージです）</li>
+      <li>図: 鉄道用語集 軌間（閲覧版）（国土交通省 中部運輸局） <a href="https://wwwtb.mlit.go.jp/chubu/tetsudou/yougo.html">https://wwwtb.mlit.go.jp/chubu/tetsudou/yougo.html</a></li>
+      <li>地図: 国土地理院 標準地図より位置を読み取り作成 <a href="https://maps.gsi.go.jp/">https://maps.gsi.go.jp/</a></li>
+      <li>地図: 成田新幹線の建設工事として施行した空港駅施設等について（1982年度決算検査報告）（会計検査院） <a href="https://report.jbaudit.go.jp/org/s57/1982-s57-0297-0.htm">https://report.jbaudit.go.jp/org/s57/1982-s57-0297-0.htm</a></li>
+      <li>図: 成田新幹線の建設工事として施行した空港駅施設等について（1982年度決算検査報告）（会計検査院） <a href="https://report.jbaudit.go.jp/org/s57/1982-s57-0297-0.htm">https://report.jbaudit.go.jp/org/s57/1982-s57-0297-0.htm</a></li>
+      <li>空中写真: 国土地理院 国土画像情報（1974〜1978年撮影）を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>図: 新谷運輸大臣答弁（1973年7月10日・88）（国会会議録） <a href="https://kokkai.ndl.go.jp/simple/txt/107113830X02019730710/88">https://kokkai.ndl.go.jp/simple/txt/107113830X02019730710/88</a></li>
+      <li>図: 篠原鉄道建設公団総裁答弁（1976年5月19日・207）（国会会議録） <a href="https://kokkai.ndl.go.jp/simple/txt/107703830X01219760519/207">https://kokkai.ndl.go.jp/simple/txt/107703830X01219760519/207</a></li>
+      <li>図: 東成田駅の情報（閲覧時点）（京成電鉄） <a href="https://www.keisei.co.jp/keisei/tetudou/accessj/higashi-narita.php">https://www.keisei.co.jp/keisei/tetudou/accessj/higashi-narita.php</a></li>
+      <li>図: 京成電鉄の歴史 1978年の項（京成電鉄） <a href="https://www.keisei.co.jp/keisei/keisei_museum/history/index4.html">https://www.keisei.co.jp/keisei/keisei_museum/history/index4.html</a></li>
+      <li>空中写真: 国土地理院 国土画像情報（1979〜1983年撮影）を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>図: 京成線等鉄道系輸送について（AIRPORT REVIEW 第55号・1985年）（京成電鉄企画室広報課長） <a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target2/1985%E5%B9%B455%E5%8F%B7/1985%E5%B9%B4_055%E5%8F%B7_%E3%80%8C%E4%BA%AC%E6%88%90%E7%B7%9A%E7%AD%89%E9%89%84%E9%81%93%E7%B3%BB%E8%BC%B8%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf">https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target2/1985%E5%B9%B455%E5%8F%B7/1985%E5%B9%B4_055%E5%8F%B7_%E3%80%8C%E4%BA%AC%E6%88%90%E7%B7%9A%E7%AD%89%E9%89%84%E9%81%93%E7%B3%BB%E8%BC%B8%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf</a></li>
+      <li>図: 空港関係輸送について（AIRPORT REVIEW 第46号・1983年）（京成電鉄企画室広報課長） <a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target2/1983%E5%B9%B446%E5%8F%B7/1983%E5%B9%B4_046%E5%8F%B7_%E3%80%8C%E7%A9%BA%E6%B8%AF%E9%96%A2%E4%BF%82%E8%BC%B8%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf">https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target2/1983%E5%B9%B446%E5%8F%B7/1983%E5%B9%B4_046%E5%8F%B7_%E3%80%8C%E7%A9%BA%E6%B8%AF%E9%96%A2%E4%BF%82%E8%BC%B8%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf</a></li>
+      <li>図: 東成田駅開業40周年記念資料（2018年5月15日）（京成電鉄） <a href="https://www.keisei.co.jp/information/files/info/20180515_170305368041.pdf">https://www.keisei.co.jp/information/files/info/20180515_170305368041.pdf</a></li>
+      <li>図: 橋本運輸大臣答弁（1986年11月22日・13）（国会会議録） <a href="https://kokkai.ndl.go.jp/simple/txt/110714971X00719861122/13">https://kokkai.ndl.go.jp/simple/txt/110714971X00719861122/13</a></li>
+      <li>図: 鉄道アクセスの整備について（AIRPORT REVIEW 第78号・1991年）（成田空港高速鉄道 総務部長） <a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target3/1991%E5%B9%B478%E5%8F%B7/1991%E5%B9%B4_078%E5%8F%B7_%E3%80%8C%E9%89%84%E9%81%93%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AE%E6%95%B4%E5%82%99%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf">https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target3/1991%E5%B9%B478%E5%8F%B7/1991%E5%B9%B4_078%E5%8F%B7_%E3%80%8C%E9%89%84%E9%81%93%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AE%E6%95%B4%E5%82%99%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%8D.pdf</a></li>
+      <li>図: 東京都心・空港間高速鉄道構想（AIRPORT REVIEW 第66号・1988年）（運輸省運輸政策局） <a href="https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target3/1988%E5%B9%B466%E5%8F%B7/1988%E5%B9%B4_066%E5%8F%B7_%E3%80%8C%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BF%83%EF%BC%8D%E7%A9%BA%E6%B8%AF%E9%96%93%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93%E6%A7%8B%E6%83%B3%E3%80%8D.pdf">https://archiveservier-airportreview-s3.s3.ap-northeast-1.amazonaws.com/target/target3/1988%E5%B9%B466%E5%8F%B7/1988%E5%B9%B4_066%E5%8F%B7_%E3%80%8C%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BF%83%EF%BC%8D%E7%A9%BA%E6%B8%AF%E9%96%93%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93%E6%A7%8B%E6%83%B3%E3%80%8D.pdf</a></li>
+      <li>図: 成田新高速鉄道・主な経緯（2016年9月23日）（成田市） <a href="https://www.city.narita.chiba.jp/environment/page000300.html">https://www.city.narita.chiba.jp/environment/page000300.html</a></li>
+      <li>空中写真: 国土地理院 国土画像情報（1987〜1990年撮影）を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>図: 新東京国際空港公団 中島理事答弁（1989年3月24日・35）（国会会議録） <a href="https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/35">https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/35</a></li>
+      <li>図: 運輸省 加藤鉄道業務課長答弁（1989年3月24日・31）（国会会議録） <a href="https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/31">https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/31</a></li>
+      <li>図: 運輸省 加藤鉄道業務課長答弁（1989年3月24日・33）（国会会議録） <a href="https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/33">https://kokkai.ndl.go.jp/simple/txt/111404720X00419890324/33</a></li>
+      <li>図: 建設実績表 成田空港高速鉄道線（2022年9月23日版）（鉄道・運輸機構） <a href="https://www.jrtt.go.jp/construction/asset/achievement20220923.pdf">https://www.jrtt.go.jp/construction/asset/achievement20220923.pdf</a></li>
+      <li>図: 京成電鉄の歴史 1991年の項（京成電鉄） <a href="https://www.keisei.co.jp/keisei/keisei_museum/history/index5.html">https://www.keisei.co.jp/keisei/keisei_museum/history/index5.html</a></li>
+      <li>空中写真: 国土地理院 国土画像情報（1984〜1986年撮影）を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>図: 空港・新幹線駅へのアクセス改善について（資料2）（国土交通省） <a href="https://www.mlit.go.jp/common/001117507.pdf">https://www.mlit.go.jp/common/001117507.pdf</a></li>
+      <li>図: 成田新高速鉄道線工事に係るコスト縮減について（2011年7月）（鉄道・運輸機構） <a href="https://www.jrtt.go.jp/construction/asset/constHowtoCostNarita.pdf">https://www.jrtt.go.jp/construction/asset/constHowtoCostNarita.pdf</a></li>
+      <li>図: 良質な鉄道施設の提供（閲覧時点）（成田高速鉄道アクセス） <a href="https://www.nra36.co.jp/rail_facility/teikyo.html">https://www.nra36.co.jp/rail_facility/teikyo.html</a></li>
+      <li>図: 鉄軌道開業一覧（平成5年度以降・2026年1月1日現在）（国土交通省） <a href="https://www.mlit.go.jp/statistics/details/content/001977939.pdf">https://www.mlit.go.jp/statistics/details/content/001977939.pdf</a></li>
+      <li>図: 最高時速160km走行を支える世界最高水準の技術（閲覧時点）（成田高速鉄道アクセス） <a href="https://www.nra36.co.jp/business/level.html">https://www.nra36.co.jp/business/level.html</a></li>
+      <li>図: 青函共用走行区間の高速化に関する技術的な検討について（2017年4月27日・印刷8頁）（国土交通省掲載・京成電鉄） <a href="https://www.mlit.go.jp/common/001183320.pdf">https://www.mlit.go.jp/common/001183320.pdf</a></li>
+      <li>図: 中期経営計画 D2プラン（2025年5月21日）（京成電鉄） <a href="https://www.keisei.co.jp/keisei/corporate/ir/management/dl/d2-plan.pdf">https://www.keisei.co.jp/keisei/corporate/ir/management/dl/d2-plan.pdf</a></li>
+      <li>図: 空港第2ビル駅のホームドア及び多機能トイレを使用開始しました（2019年4月8日）（京成電鉄・成田空港高速鉄道） <a href="https://www.keisei.co.jp/information/files/info/20190408_174903836546.pdf">https://www.keisei.co.jp/information/files/info/20190408_174903836546.pdf</a></li>
+      <li>図: 駅構内図 空港第2ビル駅（2020年3月31日）（京成電鉄） <a href="https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/144.pdf">https://www.keisei.co.jp/keisei/tetudou/stationmap/pdf/jp/144.pdf</a></li>
+      <li>図: 設備投資計画（2026年5月20日）（京成電鉄） <a href="https://www.keisei.co.jp/cms/files/keisei/MASTER/0110/7Dwv2UWA.pdf">https://www.keisei.co.jp/cms/files/keisei/MASTER/0110/7Dwv2UWA.pdf</a></li>
+      <li>図: 成田湯川・空港第2ビル間の根古屋信号場（公表資料）（京成電鉄） <a href="https://www.keisei.co.jp/cms/files/keisei/MASTER/0110/vIB0kcaq.pdf">https://www.keisei.co.jp/cms/files/keisei/MASTER/0110/vIB0kcaq.pdf</a></li>
+      <li>図: LED形徐行信号機の視認性評価試験（JR EAST Technical Review No.29・2009年秋）（JR東日本） <a href="https://www.jreast.co.jp/development/tech/pdf_29/Tech-29-55-58.pdf#page=4">https://www.jreast.co.jp/development/tech/pdf_29/Tech-29-55-58.pdf#page=4</a></li>
+    </ul>
+  </section>
+
+  <p class="fine">資料の内容は、それぞれの公開元のページで確かめられます。リンク先が変わったときは、このページを直します。</p>
+</div>
+</div>
+</body>
+</html>
