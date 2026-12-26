@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<title>長崎駅が西へ約150メートル。路面電車への乗り換えと線路の向こうへの道はどう変わった？｜出典・参考資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 出典：デジタル庁デザインシステム https://design.digital.go.jp/dads/ （@digital-go-jp/design-tokens 2.0.1, MIT。役割の割り当て・ダークの段階・読み物の寸法は独自に編集） */
+/* ---------- tokens: light (ratios against --bg #FFFFFF; text >= 4.5:1 at every size, inks also on their tint) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;            /* white — --ds-paper */
+  --surface:#F2F2F2;       /* solid-gray-50 — --ds-surface */
+  --text:#1A1A1A;          /* solid-gray-900 17.40 — --ds-ink */
+  --text-muted:#4D4D4D;    /* solid-gray-700 8.45, on surface 7.55 — --ds-ink-2 */
+  --text-subtle:#666666;   /* solid-gray-600 5.74, on surface 5.13 */
+  --line:#CCCCCC;          /* solid-gray-200 — --ds-rule, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.00, on surface 3.58 */
+  --cat-1:#0031D8; --cat-1-bg:#E8F1FE;  /* blue-800 8.64 (--ds-accent), on blue-50 7.59 */
+  --cat-2:#115A36; --cat-2-bg:#E6F5EC;  /* green-900 8.27, on green-50 7.34 */
+  --cat-3:#6E5600; --cat-3-bg:#FBF5E0;  /* yellow-1100 7.01, on yellow-50 6.43 */
+  --cat-4:#8B008B; --cat-4-bg:#F3E5F4;  /* magenta-900 8.50, on magenta-50 7.01 */
+  --caution:#AC3E00; --caution-bg:#FFEEE2; /* orange-900 6.10, on orange-50 5.40 (--ds-warn orange-800 is 4.29 there) */
+  --accent:var(--cat-1); --accent-bg:var(--cat-1-bg);
+
+  /* DADS: Noto Sans JP in 400/700 for Japanese and English alike; local Noto Sans CJK JP / Hiragino as fallback */
+  --font-body:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","Noto Sans Mono","SF Mono",Menlo,Consolas,monospace;
+  /* DADS type steps: 14 floor, 16/17 body, 18 lead, 20/22 h3, 28/32 h2, 36/45 h1 (larger steps from 768px) */
+  --fs-caption:.875rem; --fs-small:.875rem; --fs-body:1.0625rem; --fs-lead:1.125rem;
+  --fs-h3:1.25rem; --fs-h2:1.75rem; --fs-h1:2.25rem;
+  --lh-body:1.75; --lh-tight:1.4; --flow:16px;
+  /* DADS 8px spacing base; radii are DADS --border-radius-8 / -4, for code and focus only */
+  --measure:40rem; --section-gap:64px; --radius:8px; --radius-sm:4px; --fig-max:460px;
+}
+/* ---------- tokens: dark (DADS primitives; ratios against --bg #1A1A1A, inks also on their tint) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1A1A; --surface:#333333;
+    --text:#F2F2F2; --text-muted:#CCCCCC; --text-subtle:#B3B3B3;
+    --line:#4D4D4D; --line-strong:#7F7F7F;
+    --cat-1:#9DB7F9; --cat-1-bg:#000060;
+    --cat-2:#71C598; --cat-2-bg:#032213;
+    --cat-3:#EBB700; --cat-3-bg:#604B00;
+    --cat-4:#FF8EFF; --cat-4-bg:#3B003B;
+    --caution:#FFA66D; --caution-bg:#541E00;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1A1A;            /* solid-gray-900 */
+  --surface:#333333;       /* solid-gray-800 */
+  --text:#F2F2F2;          /* solid-gray-50 15.55, on surface 11.29 */
+  --text-muted:#CCCCCC;    /* solid-gray-200 10.84, on surface 7.87 */
+  --text-subtle:#B3B3B3;   /* solid-gray-300 8.30, on surface 6.03 */
+  --line:#4D4D4D;          /* solid-gray-700 2.06, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.35, on surface 3.16 */
+  --cat-1:#9DB7F9; --cat-1-bg:#000060;  /* blue-300 8.76, on blue-1200 9.05 */
+  --cat-2:#71C598; --cat-2-bg:#032213;  /* green-300 8.41, on green-1200 8.17 */
+  --cat-3:#EBB700; --cat-3-bg:#604B00;  /* yellow-500 9.37, on yellow-1200 4.52 */
+  --cat-4:#FF8EFF; --cat-4-bg:#3B003B;  /* magenta-300 8.76, on magenta-1200 8.46 */
+  --caution:#FFA66D; --caution-bg:#541E00; /* orange-300 9.06, on orange-1200 6.99 */
+}
+:root[data-theme="light"]{color-scheme:light}
+/* page accent: pick one category per page */
+.acc-1{--accent:var(--cat-1);--accent-bg:var(--cat-1-bg)}
+.acc-2{--accent:var(--cat-2);--accent-bg:var(--cat-2-bg)}
+.acc-3{--accent:var(--cat-3);--accent-bg:var(--cat-3-bg)}
+.acc-4{--accent:var(--cat-4);--accent-bg:var(--cat-4-bg)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 16px;background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:var(--fs-body);line-height:var(--lh-body);line-break:strict;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+:lang(en){--lh-body:1.7;--lh-tight:1.3;--measure:38rem}
+.page{max-width:var(--measure);margin:0 auto;padding-block:40px 96px;counter-reset:fig}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance;margin:0;font-weight:700;font-feature-settings:"palt"}
+:lang(ja) :is(h1,h2,h3,.lead,figcaption){word-break:auto-phrase}
+h1{font-size:var(--fs-h1);letter-spacing:.01em}
+h2{font-size:var(--fs-h2);scroll-margin-top:24px}
+h3{font-size:var(--fs-h3);scroll-margin-top:24px}
+p,ul,ol,dl,figure,table,pre,blockquote{margin:0}
+p{text-wrap:pretty}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:8px}
+li::marker{color:var(--text-subtle)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+strong{font-weight:700}
+small,.small{font-size:var(--fs-small)}
+/* inline code follows its context size but never drops under the 14px floor */
+code,kbd{font-family:var(--font-mono);font-size:max(.875em,var(--fs-small));background:var(--surface);border-radius:var(--radius-sm);padding:.1em .35em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- vertical flow ---------- */
+.page-head>*+*,section>*+*,.flow>*+*{margin-top:var(--flow)}
+.flow>*+section,.flow>section+*{margin-top:var(--section-gap)}
+section>h2+*{margin-top:16px}
+section>*+h3{margin-top:32px}
+section>h3+*{margin-top:8px}
+section>*+.fig,section>.fig+*,section>*+.tbl,section>.tbl+*{margin-top:32px}
+
+/* ---------- page head ---------- */
+.page-head{padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:0 16px}
+.kicker b{color:var(--accent)}
+.lead{font-size:var(--fs-lead);color:var(--text-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:.02em}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:.12em}
+.flow{margin-top:40px}
+
+/* ---------- section number ---------- */
+h2 .no{display:block;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* ---------- toc (この章で分かること) ---------- */
+.toc{border-block:1px solid var(--line);padding-block:16px}
+.toc .label,.aside .label,.summary .label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em}
+.toc .label{color:var(--accent);margin-bottom:8px}
+.toc ul,.toc ol{margin:0}
+
+/* ---------- asides ---------- */
+/* asides are not interactive: square corners (DADS radii stay on code and focus) */
+.aside{padding:16px 24px;font-size:1rem;display:grid;gap:8px}
+.note{background:var(--surface)}
+.note .label{color:var(--text-muted)}
+.analogy{background:var(--accent-bg)}
+.analogy .label{color:var(--accent)}
+.caution{background:var(--caution-bg);box-shadow:inset 3px 0 0 var(--caution)}
+.caution .label{color:var(--caution)}
+.aside-quiet{border:1px dashed var(--line-strong)}
+.aside-quiet .label{color:var(--text-muted)}
+.tag{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;border:1px solid var(--line-strong);padding:0 .4em;margin-right:.4em;white-space:nowrap}
+
+/* ---------- figures ---------- */
+.fig{counter-increment:fig;display:grid;gap:16px}
+.fig svg{display:block;width:100%;max-width:var(--fig-max);height:auto;margin-inline:auto;overflow:visible}
+.fig.is-wide svg{max-width:100%}
+.fig figcaption{font-size:var(--fs-small);color:var(--text-muted);line-height:1.75;text-wrap:pretty}
+.fig figcaption::before{content:"図" counter(fig) "　";font-weight:700;color:var(--text)}
+:lang(en) .fig figcaption::before{content:"Fig. " counter(fig) "  "}
+.only-wide{display:none!important}
+@media (min-width:600px){.only-wide{display:block!important}.only-narrow{display:none!important}}
+/* svg vocabulary: text */
+.fig svg text{font-family:var(--font-body);font-size:16px;fill:var(--text)}
+.fig svg .t-sm{font-size:14px;fill:var(--text-muted)}
+.fig svg .t-hd{font-size:17px;font-weight:700}
+.fig svg .t-acc{fill:var(--accent)}
+.fig svg .t-c1{fill:var(--cat-1)} .fig svg .t-c2{fill:var(--cat-2)} .fig svg .t-c3{fill:var(--cat-3)} .fig svg .t-c4{fill:var(--cat-4)}
+/* svg vocabulary: shapes */
+.fig svg .node{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.fig svg .node-soft{fill:var(--surface);stroke:none}
+.fig svg .node-plan{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:5 4}
+.fig svg .node-acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.75}
+.fig svg .node-c1{fill:var(--cat-1-bg);stroke:var(--cat-1);stroke-width:1.5}
+.fig svg .node-c2{fill:var(--cat-2-bg);stroke:var(--cat-2);stroke-width:1.5}
+.fig svg .node-c3{fill:var(--cat-3-bg);stroke:var(--cat-3);stroke-width:1.5}
+.fig svg .node-c4{fill:var(--cat-4-bg);stroke:var(--cat-4);stroke-width:1.5}
+.fig svg .zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.fig svg .zone-soft{fill:var(--surface);stroke:none}
+.fig svg .bar{fill:var(--line-strong)}
+.fig svg .bar-acc{fill:var(--accent)}
+.fig svg .dot{fill:var(--text-muted)}
+.fig svg .f-acc{fill:var(--accent)}
+.fig svg .f-c1{fill:var(--cat-1)} .fig svg .f-c2{fill:var(--cat-2)} .fig svg .f-c3{fill:var(--cat-3)} .fig svg .f-c4{fill:var(--cat-4)}
+/* svg vocabulary: lines (arrowheads come from the shared #arw / #arw-acc markers) */
+.fig svg .ln{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+.fig svg .ln-acc{fill:none;stroke:var(--accent);stroke-width:2}
+.fig svg .ln-dash{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.fig svg .ln-base{fill:none;stroke:var(--text);stroke-width:1.5}
+.ah{fill:var(--text-muted)} .ah-acc{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border-block:1.5px solid var(--text)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0}
+th{font-size:var(--fs-caption);font-weight:700;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--line-strong)}
+td{border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th:last-child,td:last-child{padding-right:0}
+td.key{font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- terms, steps, code ---------- */
+dl.terms{display:grid;gap:0}
+dl.terms dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+dl.terms dt:first-child{border-top:0;padding-top:0}
+dl.terms dd{margin:0 0 16px;color:var(--text-muted);font-size:1rem}
+ol.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.5em;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.2em;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-small);
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.75em;height:1.75em;display:grid;place-items:center;line-height:1}
+pre{white-space:pre;background:var(--surface);border-radius:var(--radius);padding:16px;overflow-x:auto;font-size:var(--fs-small);line-height:1.7}
+pre code{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:inherit;white-space:pre}
+blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(--text-muted)}
+
+/* ---------- dialogue (mentor on the left, learner on the right) ---------- */
+.dialog{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.line .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-small);font-weight:700;line-height:1;letter-spacing:0}
+/* bubbles are not interactive: square, the side and the tint say who speaks */
+.line .say{justify-self:start;max-width:34rem;padding:8px 16px;display:grid;gap:8px}
+.line .say>p{margin:0}
+.line.mentor .who{background:var(--accent);color:var(--bg)}
+.line.mentor .say{background:var(--accent-bg)}
+.line.learner{grid-template-columns:minmax(0,1fr) 32px}
+.line.learner .who{grid-column:2;grid-row:1;border:1.5px solid var(--line-strong);color:var(--text-muted);background:var(--bg)}
+.line.learner .say{grid-column:1;grid-row:1;justify-self:end;background:var(--surface)}
+.line .say pre{margin-top:0}
+.stage{font-size:var(--fs-small);color:var(--text-muted);font-style:italic;text-align:center;text-wrap:balance}
+:lang(ja) .stage{font-style:normal} /* DADS: no italics in Japanese */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- ending ---------- */
+.summary{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:8px}
+.summary .label{color:var(--accent)}
+.summary ol,.summary ul{margin:0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-small)}
+.pager a{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.pager a span{font-size:var(--fs-caption);color:var(--text-muted)}
+.pager a b{text-decoration:underline;text-underline-offset:.2em}
+.pager .next{margin-left:auto;text-align:right}
+.fine{font-size:var(--fs-caption);color:var(--text-subtle);line-height:1.7}
+
+@media (min-width:768px){
+  :root{--fs-h3:1.375rem;--fs-h2:2rem;--fs-h1:2.8125rem}
+}
+@media (max-width:480px){
+  :root{--fs-body:1rem;--fs-lead:1.0625rem;--section-gap:48px}
+  .aside{padding:16px}
+  td.key{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page acc-1">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="arw-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-acc"/></marker>
+  </defs>
+</svg>
+<header class="page-head">
+  <p class="kicker"><b>地形で読む日本史</b><span>出典・参考資料</span></p>
+  <h1>長崎駅が西へ約150メートル。路面電車への乗り換えと線路の向こうへの道はどう変わった？</h1>
+  <p class="lead">長崎駅が西へ約150メートル移ると、路面電車の長崎駅前電停までの乗り換えはどう変わったのでしょうか。<br>駅前の国道から、線路の向こうの浦上川へ歩く人の道もたどります。</p>
+  <p class="meta"><span>資料 47 件</span><span><a href="https://youtu.be/8f2cBqcpdME">YouTube で動画を見る</a></span></p>
+</header>
+
+<div class="flow">
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="no">01</span>参考にした資料</h2>
+    <p>動画の語りが述べた事実は、次の資料から取りました。</p>
+    <ol>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf">長崎駅周辺整備・交通結節対策特別委員会 調査報告書のまとめ（長崎市議会、令和2年度）</a></li>
+      <li><a href="https://www.pref.nagasaki.jp/uploads/2020/02/1581322947.pdf">駅部の交通結節計画（長崎県、第1回検討会議2019年8月20日・資料7）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/16438.pdf">新駅舎開業時の駅周辺の状況（長崎市、2020年3月28日の図）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/17351.pdf">調査時の新旧改札を示す参考図（長崎市・令和2年6月総務委員会資料）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/page/4505.html">公共交通総合計画（素案）への意見及び回答（長崎市、2020年春）</a></li>
+      <li><a href="https://www.pref.nagasaki.jp/fs/6/4/9/6/_/No.40___2_3____.pdf">開業時の歩行者通路（長崎県・高架切替広報）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/23918.pdf">稲佐立体交差の改良（長崎市・市議会資料）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/11892.pdf">第2回長崎駅前広場ワークショップ資料（長崎市・2017年7月9日）</a></li>
+      <li><a href="https://www.qsr.mlit.go.jp/n-michi/doro_bosaijoho_webmap/attachment/naga-02-001.pdf">道路冠水想定箇所・長崎県02-001（国土交通省九州地方整備局）</a></li>
+      <li><a href="https://www.at-nagasaki.jp/barrierfree/64285">バリアフリー：JR長崎駅（長崎市公式観光サイト）</a></li>
+      <li><a href="https://www.jrkyushu.co.jp/railway/station/__icsFiles/afieldfile/2023/03/15/nagasaki_eki_kounaizu.pdf">長崎駅構内図（JR九州、2023年3月現在）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf">JR長崎駅から路面電車乗場等への案内（長崎市、2024年10月下旬版）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/22451.pdf">長崎駅周辺工事のスケジュール（長崎市、令和4年）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/life/95340_633067_img.jpg">駅前国道側の歩行動線図（長崎市）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/life/97017_637515_misc.pdf">かわら版 令和8年12月号（長崎市）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/20665.pdf">調査報告まとめ 関連資料（長崎市議会、令和2年度調査）</a></li>
+      <li><a href="https://walkingnavi.com/text_map.php?area=5&amp;lang=ja&amp;rno=3360">長崎駅改札口から長崎駅前電停までの道案内（認定NPO法人ことばの道案内）</a></li>
+      <li><a href="https://www.jrkyushu.co.jp/company/info/history/history07.html">JR九州年譜（2017～、JR九州）</a></li>
+      <li><a href="https://www.jrkyushu.co.jp/railway/station/1191726_1601.html">新幹線長崎駅構内図（JR九州・駅情報）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/28159.pdf">進化する長崎の陸の玄関口（長崎駅周辺）（長崎市、新駅舎の説明と右下の年表）</a></li>
+      <li><a href="https://www.jrtt.go.jp/construction/achievement/westkyushu1.html">九州新幹線（西九州ルート）武雄温泉・長崎間（鉄道・運輸機構、完成実績）</a></li>
+      <li><a href="https://www.jrtt.go.jp/project/working-report/kyushu/no69/">西九州新幹線・諫早鉄道建築建設所（鉄道・運輸機構、建設時取材）</a></li>
+      <li><a href="https://www.shimz.co.jp/works/jp_rail_202203_nagasakista.html">九州新幹線（西九州）長崎駅新築（清水建設、施工実績）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/life/59402_487439_misc.pdf">長崎駅東口駅前広場モビリティ社会実験報告書（長崎市、令和7年6月）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/life/58621_484824_misc.pdf">かわら版 令和7年4月号（長崎市）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30721.pdf">スタジアムシティへのアクセス・歩行者専用道路案内（長崎市）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/page/6286.html">長崎スタジアムシティへの公共交通機関・徒歩アクセス（長崎市）</a></li>
+      <li><a href="https://www.velca.jp/news/detail/id%3D47258?nf=1">試合日の入場案内（長崎ヴェルカ・2024年9月11日掲載、9月14日の試合）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/35485.pdf">令和6年11月市議会 建設水道委員会資料（長崎市土木部）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/10926.pdf">長崎駅舎・駅前広場等デザイン基本計画（長崎県・長崎市、平成28年3月）</a></li>
+      <li><a href="https://www.pref.nagasaki.jp/uploads/2020/02/1581322985.pdf">長崎駅における駅前交通広場の現計画（案）と課題（長崎県掲載・第1回長崎市中心部の交通結節等検討会議資料、2019年8月20日）</a></li>
+      <li><a href="https://www.pref.nagasaki.jp/bunrui/machidukuri/toshi-tochi-yochi/toshiseisaku-keikaku/koutuukessetsu/koutuukessetsu1/">長崎市中心部の交通結節等検討会議（第1回）開催概要・配布資料（長崎県都市政策課）</a></li>
+      <li><a href="https://www.naga-den.com/relays/download/978/4206/108/6091/?file=%2Ffiles%2Flibs%2F4428%2F202406270912153274.pdf&amp;file_name=2023%E5%B9%B4%E7%89%88">2023年 安全報告書（長崎電気軌道）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/page/79260.html">令和7年度長崎駅東口駅前広場（東西軸）での利活用社会実験（長崎市、2026年3月30日）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/page/5518.html">長崎駅東口駅前広場昇降場の供用開始（長崎市）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/site/gikai/6783.html">令和2年度 特別委員会調査報告（長崎市議会、2021年2月22日更新）</a></li>
+      <li><a href="https://www.pref.nagasaki.jp/doc/page-612560.html">県へのご意見・ご相談［令和5年度 土木］（長崎県都市政策課、2023年4月9日受付分への回答）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/page/53212.html">JR長崎本線連続立体交差事業（長崎市、事業概要）</a></li>
+      <li><a href="https://www.doboku.pref.nagasaki.jp/keiji/gijutuhappyo/r03/2021.04.pdf">JR長崎本線連続立体交差事業の整備効果について（長崎県長崎振興局、令和3年度）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/15282.pdf">JR長崎本線連続立体交差事業・位置図（長崎市 令和元年6月資料）</a></li>
+      <li><a href="https://www.pref.nagasaki.jp/bunrui/machidukuri/toshi-tochi-yochi/toshiseisaku-keikaku/renritsu/renritu3/">事業の経緯（長崎県、長崎本線連立事業）</a></li>
+      <li><a href="https://jcmanet.or.jp/bunken/wp-content/uploads/2021/2021-06.pdf#page=57">JR長崎本線 連続立体交差事業（JR九州 津田宙、建設機械施工73巻6号・2021年）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/14129.pdf">交流拠点施設資料（長崎市、平成26年度の取得記録）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/page/1406.html">長崎駅周辺土地区画整理事業（長崎市、計画・進捗）</a></li>
+      <li><a href="https://www.doboku.pref.nagasaki.jp/hyoka/kako/H22file/22jigyo-12.pdf">平成22年度長崎県公共事業評価監視委員会第1回議事録要旨（長崎県、2010年7月1日）</a></li>
+      <li><a href="https://www.city.nagasaki.lg.jp/teian/31612.html">長崎駅前の線路跡について（長崎市、2024年回答）</a></li>
+      <li><a href="https://www.amu-n.co.jp/uploads/pdfs/amunagasaki/000002/000002/00e9d0e2.pdf">アミュプラザ長崎・JR新駅ビル計画配置（JR長崎シティ、2021年3月15日）</a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="no">02</span>クレジット</h2>
+    <ul>
+      <li>音声: VOICEPEAK 女性1</li>
+      <li>図: 新駅舎開業時の駅周辺の状況（長崎市、2020年3月28日の図） p4 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/16438.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/16438.pdf</a></li>
+      <li>図: 調査時の新旧改札を示す参考図（長崎市・令和2年6月総務委員会資料） p3 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/17351.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/17351.pdf</a></li>
+      <li>図: 駅部の交通結節計画（長崎県、第1回検討会議2019年8月20日・資料7） 資料7 を基に作図 <a href="https://www.pref.nagasaki.jp/uploads/2020/02/1581322947.pdf">https://www.pref.nagasaki.jp/uploads/2020/02/1581322947.pdf</a></li>
+      <li>図: 開業時の歩行者通路（長崎県・高架切替広報） を基に作図 <a href="https://www.pref.nagasaki.jp/fs/6/4/9/6/_/No.40___2_3____.pdf">https://www.pref.nagasaki.jp/fs/6/4/9/6/_/No.40___2_3____.pdf</a></li>
+      <li>図: 長崎駅周辺整備・交通結節対策特別委員会 調査報告書のまとめ（長崎市議会、令和2年度） p1 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf</a></li>
+      <li>図: 第2回長崎駅前広場ワークショップ資料（長崎市・2017年7月9日） p32 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/11892.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/11892.pdf</a></li>
+      <li>図: 稲佐立体交差の改良（長崎市・市議会資料） p123 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/23918.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/23918.pdf</a></li>
+      <li>図: 調査報告まとめ 関連資料（長崎市議会、令和2年度調査） p1c を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/20665.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/20665.pdf</a></li>
+      <li>図: 長崎駅改札口から長崎駅前電停までの道案内（認定NPO法人ことばの道案内） 案内6・8・12・14 を基に作図 <a href="https://walkingnavi.com/text_map.php?area=5&amp;lang=ja&amp;rno=3360">https://walkingnavi.com/text_map.php?area=5&amp;lang=ja&amp;rno=3360</a></li>
+      <li>図: 西九州新幹線・諫早鉄道建築建設所（鉄道・運輸機構、建設時取材） を基に作図 <a href="https://www.jrtt.go.jp/project/working-report/kyushu/no69/">https://www.jrtt.go.jp/project/working-report/kyushu/no69/</a></li>
+      <li>図: 九州新幹線（西九州）長崎駅新築（清水建設、施工実績） を基に作図 <a href="https://www.shimz.co.jp/works/jp_rail_202203_nagasakista.html">https://www.shimz.co.jp/works/jp_rail_202203_nagasakista.html</a></li>
+      <li>図: 進化する長崎の陸の玄関口（長崎駅周辺）（長崎市、新駅舎の説明と右下の年表） を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/28159.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/28159.pdf</a></li>
+      <li>図: 公共交通総合計画（素案）への意見及び回答（長崎市、2020年春） を基に作図 <a href="https://www.city.nagasaki.lg.jp/page/4505.html">https://www.city.nagasaki.lg.jp/page/4505.html</a></li>
+      <li>図: かわら版 令和7年4月号（長崎市） p3 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/life/58621_484824_misc.pdf">https://www.city.nagasaki.lg.jp/uploaded/life/58621_484824_misc.pdf</a></li>
+      <li>図: 長崎駅東口駅前広場モビリティ社会実験報告書（長崎市、令和7年6月） p26 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/life/59402_487439_misc.pdf">https://www.city.nagasaki.lg.jp/uploaded/life/59402_487439_misc.pdf</a></li>
+      <li>図: 長崎駅周辺整備・交通結節対策特別委員会 調査報告書のまとめ（長崎市議会、令和2年度） p6・9 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf</a></li>
+      <li>図: 長崎駅構内図（JR九州、2023年3月現在） を基に作図 <a href="https://www.jrkyushu.co.jp/railway/station/__icsFiles/afieldfile/2023/03/15/nagasaki_eki_kounaizu.pdf">https://www.jrkyushu.co.jp/railway/station/__icsFiles/afieldfile/2023/03/15/nagasaki_eki_kounaizu.pdf</a></li>
+      <li>図: 長崎スタジアムシティへの公共交通機関・徒歩アクセス（長崎市） を基に作図 <a href="https://www.city.nagasaki.lg.jp/page/6286.html">https://www.city.nagasaki.lg.jp/page/6286.html</a></li>
+      <li>図: 長崎駅周辺整備・交通結節対策特別委員会 調査報告書のまとめ（長崎市議会、令和2年度） p9 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf</a></li>
+      <li>図: 長崎駅周辺整備・交通結節対策特別委員会 調査報告書のまとめ（長崎市議会、令和2年度） p6 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf</a></li>
+      <li>図: 長崎駅舎・駅前広場等デザイン基本計画（長崎県・長崎市、平成28年3月） p28 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/10926.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/10926.pdf</a></li>
+      <li>図: 長崎駅における駅前交通広場の現計画（案）と課題（長崎県掲載・第1回長崎市中心部の交通結節等検討会議資料、2019年8月20日） 図面4 を基に作図 <a href="https://www.pref.nagasaki.jp/uploads/2020/02/1581322985.pdf">https://www.pref.nagasaki.jp/uploads/2020/02/1581322985.pdf</a></li>
+      <li>図: 長崎駅周辺整備・交通結節対策特別委員会 調査報告書のまとめ（長崎市議会、令和2年度） p7 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf</a></li>
+      <li>図: 長崎駅周辺整備・交通結節対策特別委員会 調査報告書のまとめ（長崎市議会、令和2年度） p7・8 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/30778.pdf</a></li>
+      <li>図: JR長崎駅から路面電車乗場等への案内（長崎市、2024年10月下旬版） p5 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf</a></li>
+      <li>図: 令和7年度長崎駅東口駅前広場（東西軸）での利活用社会実験（長崎市、2026年3月30日） を基に作図 <a href="https://www.city.nagasaki.lg.jp/page/79260.html">https://www.city.nagasaki.lg.jp/page/79260.html</a></li>
+      <li>図: JR長崎駅から路面電車乗場等への案内（長崎市、2024年10月下旬版） p1 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf</a></li>
+      <li>図: 駅前国道側の歩行動線図（長崎市） を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/life/95340_633067_img.jpg">https://www.city.nagasaki.lg.jp/uploaded/life/95340_633067_img.jpg</a></li>
+      <li>図: JR長崎駅から路面電車乗場等への案内（長崎市、2024年10月下旬版） p1・5・6 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf</a></li>
+      <li>図: 長崎駅東口駅前広場昇降場の供用開始（長崎市） を基に作図 <a href="https://www.city.nagasaki.lg.jp/page/5518.html">https://www.city.nagasaki.lg.jp/page/5518.html</a></li>
+      <li>図: バリアフリー：JR長崎駅（長崎市公式観光サイト） を基に作図 <a href="https://www.at-nagasaki.jp/barrierfree/64285">https://www.at-nagasaki.jp/barrierfree/64285</a></li>
+      <li>図: 2023年 安全報告書（長崎電気軌道） p20 を基に作図 <a href="https://www.naga-den.com/relays/download/978/4206/108/6091/?file=%2Ffiles%2Flibs%2F4428%2F202406270912153274.pdf&amp;file_name=2023%E5%B9%B4%E7%89%88">https://www.naga-den.com/relays/download/978/4206/108/6091/?file=%2Ffiles%2Flibs%2F4428%2F202406270912153274.pdf&amp;file_name=2023%E5%B9%B4%E7%89%88</a></li>
+      <li>図: JR長崎駅から路面電車乗場等への案内（長崎市、2024年10月下旬版） p5・6 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/27407.pdf</a></li>
+      <li>図: 県へのご意見・ご相談［令和5年度 土木］（長崎県都市政策課、2023年4月9日受付分への回答） を基に作図 <a href="https://www.pref.nagasaki.jp/doc/page-612560.html">https://www.pref.nagasaki.jp/doc/page-612560.html</a></li>
+      <li>図: 調査報告まとめ 関連資料（長崎市議会、令和2年度調査） p1a を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/20665.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/20665.pdf</a></li>
+      <li>図: JR長崎本線連続立体交差事業・位置図（長崎市 令和元年6月資料） p16 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/15282.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/15282.pdf</a></li>
+      <li>図: JR長崎本線連続立体交差事業の整備効果について（長崎県長崎振興局、令和3年度） p1 を基に作図 <a href="https://www.doboku.pref.nagasaki.jp/keiji/gijutuhappyo/r03/2021.04.pdf">https://www.doboku.pref.nagasaki.jp/keiji/gijutuhappyo/r03/2021.04.pdf</a></li>
+      <li>図: JR長崎本線連続立体交差事業の整備効果について（長崎県長崎振興局、令和3年度） p1・2 を基に作図 <a href="https://www.doboku.pref.nagasaki.jp/keiji/gijutuhappyo/r03/2021.04.pdf">https://www.doboku.pref.nagasaki.jp/keiji/gijutuhappyo/r03/2021.04.pdf</a></li>
+      <li>図: 道路冠水想定箇所・長崎県02-001（国土交通省九州地方整備局） を基に作図 <a href="https://www.qsr.mlit.go.jp/n-michi/doro_bosaijoho_webmap/attachment/naga-02-001.pdf">https://www.qsr.mlit.go.jp/n-michi/doro_bosaijoho_webmap/attachment/naga-02-001.pdf</a></li>
+      <li>図: JR長崎本線連続立体交差事業の整備効果について（長崎県長崎振興局、令和3年度） p3 を基に作図 <a href="https://www.doboku.pref.nagasaki.jp/keiji/gijutuhappyo/r03/2021.04.pdf">https://www.doboku.pref.nagasaki.jp/keiji/gijutuhappyo/r03/2021.04.pdf</a></li>
+      <li>図: JR長崎本線 連続立体交差事業（JR九州 津田宙、建設機械施工73巻6号・2021年） p45 を基に作図 <a href="https://jcmanet.or.jp/bunken/wp-content/uploads/2021/2021-06.pdf#page=57">https://jcmanet.or.jp/bunken/wp-content/uploads/2021/2021-06.pdf#page=57</a></li>
+      <li>図: 交流拠点施設資料（長崎市、平成26年度の取得記録） p11 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/14129.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/14129.pdf</a></li>
+      <li>図: 平成22年度長崎県公共事業評価監視委員会第1回議事録要旨（長崎県、2010年7月1日） p13～14 を基に作図 <a href="https://www.doboku.pref.nagasaki.jp/hyoka/kako/H22file/22jigyo-12.pdf">https://www.doboku.pref.nagasaki.jp/hyoka/kako/H22file/22jigyo-12.pdf</a></li>
+      <li>図: 事業の経緯（長崎県、長崎本線連立事業） を基に作図 <a href="https://www.pref.nagasaki.jp/bunrui/machidukuri/toshi-tochi-yochi/toshiseisaku-keikaku/renritsu/renritu3/">https://www.pref.nagasaki.jp/bunrui/machidukuri/toshi-tochi-yochi/toshiseisaku-keikaku/renritsu/renritu3/</a></li>
+      <li>図: 九州新幹線（西九州ルート）武雄温泉・長崎間（鉄道・運輸機構、完成実績） を基に作図 <a href="https://www.jrtt.go.jp/construction/achievement/westkyushu1.html">https://www.jrtt.go.jp/construction/achievement/westkyushu1.html</a></li>
+      <li>図: アミュプラザ長崎・JR新駅ビル計画配置（JR長崎シティ、2021年3月15日） p1 を基に作図 <a href="https://www.amu-n.co.jp/uploads/pdfs/amunagasaki/000002/000002/00e9d0e2.pdf">https://www.amu-n.co.jp/uploads/pdfs/amunagasaki/000002/000002/00e9d0e2.pdf</a></li>
+      <li>図: 長崎駅前の線路跡について（長崎市、2024年回答） を基に作図 <a href="https://www.city.nagasaki.lg.jp/teian/31612.html">https://www.city.nagasaki.lg.jp/teian/31612.html</a></li>
+      <li>図: 長崎駅周辺工事のスケジュール（長崎市、令和4年） p5 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/22451.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/22451.pdf</a></li>
+      <li>図: スタジアムシティへのアクセス・歩行者専用道路案内（長崎市） p4 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/30721.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/30721.pdf</a></li>
+      <li>図: 令和6年11月市議会 建設水道委員会資料（長崎市土木部） p12～13 を基に作図 <a href="https://www.city.nagasaki.lg.jp/uploaded/attachment/35485.pdf">https://www.city.nagasaki.lg.jp/uploaded/attachment/35485.pdf</a></li>
+    </ul>
+  </section>
+
+  <p class="fine">資料の内容は、それぞれの公開元のページで確かめられます。リンク先が変わったときは、このページを直します。</p>
+</div>
+</div>
+</body>
+</html>
