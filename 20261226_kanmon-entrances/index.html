@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<title>関門海峡、車道の真下を歩けるのに、岸ではどこに出る？｜出典・参考資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 出典：デジタル庁デザインシステム https://design.digital.go.jp/dads/ （@digital-go-jp/design-tokens 2.0.1, MIT。役割の割り当て・ダークの段階・読み物の寸法は独自に編集） */
+/* ---------- tokens: light (ratios against --bg #FFFFFF; text >= 4.5:1 at every size, inks also on their tint) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;            /* white — --ds-paper */
+  --surface:#F2F2F2;       /* solid-gray-50 — --ds-surface */
+  --text:#1A1A1A;          /* solid-gray-900 17.40 — --ds-ink */
+  --text-muted:#4D4D4D;    /* solid-gray-700 8.45, on surface 7.55 — --ds-ink-2 */
+  --text-subtle:#666666;   /* solid-gray-600 5.74, on surface 5.13 */
+  --line:#CCCCCC;          /* solid-gray-200 — --ds-rule, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.00, on surface 3.58 */
+  --cat-1:#0031D8; --cat-1-bg:#E8F1FE;  /* blue-800 8.64 (--ds-accent), on blue-50 7.59 */
+  --cat-2:#115A36; --cat-2-bg:#E6F5EC;  /* green-900 8.27, on green-50 7.34 */
+  --cat-3:#6E5600; --cat-3-bg:#FBF5E0;  /* yellow-1100 7.01, on yellow-50 6.43 */
+  --cat-4:#8B008B; --cat-4-bg:#F3E5F4;  /* magenta-900 8.50, on magenta-50 7.01 */
+  --caution:#AC3E00; --caution-bg:#FFEEE2; /* orange-900 6.10, on orange-50 5.40 (--ds-warn orange-800 is 4.29 there) */
+  --accent:var(--cat-1); --accent-bg:var(--cat-1-bg);
+
+  /* DADS: Noto Sans JP in 400/700 for Japanese and English alike; local Noto Sans CJK JP / Hiragino as fallback */
+  --font-body:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","Noto Sans Mono","SF Mono",Menlo,Consolas,monospace;
+  /* DADS type steps: 14 floor, 16/17 body, 18 lead, 20/22 h3, 28/32 h2, 36/45 h1 (larger steps from 768px) */
+  --fs-caption:.875rem; --fs-small:.875rem; --fs-body:1.0625rem; --fs-lead:1.125rem;
+  --fs-h3:1.25rem; --fs-h2:1.75rem; --fs-h1:2.25rem;
+  --lh-body:1.75; --lh-tight:1.4; --flow:16px;
+  /* DADS 8px spacing base; radii are DADS --border-radius-8 / -4, for code and focus only */
+  --measure:40rem; --section-gap:64px; --radius:8px; --radius-sm:4px; --fig-max:460px;
+}
+/* ---------- tokens: dark (DADS primitives; ratios against --bg #1A1A1A, inks also on their tint) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1A1A; --surface:#333333;
+    --text:#F2F2F2; --text-muted:#CCCCCC; --text-subtle:#B3B3B3;
+    --line:#4D4D4D; --line-strong:#7F7F7F;
+    --cat-1:#9DB7F9; --cat-1-bg:#000060;
+    --cat-2:#71C598; --cat-2-bg:#032213;
+    --cat-3:#EBB700; --cat-3-bg:#604B00;
+    --cat-4:#FF8EFF; --cat-4-bg:#3B003B;
+    --caution:#FFA66D; --caution-bg:#541E00;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1A1A;            /* solid-gray-900 */
+  --surface:#333333;       /* solid-gray-800 */
+  --text:#F2F2F2;          /* solid-gray-50 15.55, on surface 11.29 */
+  --text-muted:#CCCCCC;    /* solid-gray-200 10.84, on surface 7.87 */
+  --text-subtle:#B3B3B3;   /* solid-gray-300 8.30, on surface 6.03 */
+  --line:#4D4D4D;          /* solid-gray-700 2.06, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.35, on surface 3.16 */
+  --cat-1:#9DB7F9; --cat-1-bg:#000060;  /* blue-300 8.76, on blue-1200 9.05 */
+  --cat-2:#71C598; --cat-2-bg:#032213;  /* green-300 8.41, on green-1200 8.17 */
+  --cat-3:#EBB700; --cat-3-bg:#604B00;  /* yellow-500 9.37, on yellow-1200 4.52 */
+  --cat-4:#FF8EFF; --cat-4-bg:#3B003B;  /* magenta-300 8.76, on magenta-1200 8.46 */
+  --caution:#FFA66D; --caution-bg:#541E00; /* orange-300 9.06, on orange-1200 6.99 */
+}
+:root[data-theme="light"]{color-scheme:light}
+/* page accent: pick one category per page */
+.acc-1{--accent:var(--cat-1);--accent-bg:var(--cat-1-bg)}
+.acc-2{--accent:var(--cat-2);--accent-bg:var(--cat-2-bg)}
+.acc-3{--accent:var(--cat-3);--accent-bg:var(--cat-3-bg)}
+.acc-4{--accent:var(--cat-4);--accent-bg:var(--cat-4-bg)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 16px;background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:var(--fs-body);line-height:var(--lh-body);line-break:strict;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+:lang(en){--lh-body:1.7;--lh-tight:1.3;--measure:38rem}
+.page{max-width:var(--measure);margin:0 auto;padding-block:40px 96px;counter-reset:fig}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance;margin:0;font-weight:700;font-feature-settings:"palt"}
+:lang(ja) :is(h1,h2,h3,.lead,figcaption){word-break:auto-phrase}
+h1{font-size:var(--fs-h1);letter-spacing:.01em}
+h2{font-size:var(--fs-h2);scroll-margin-top:24px}
+h3{font-size:var(--fs-h3);scroll-margin-top:24px}
+p,ul,ol,dl,figure,table,pre,blockquote{margin:0}
+p{text-wrap:pretty}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:8px}
+li::marker{color:var(--text-subtle)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+strong{font-weight:700}
+small,.small{font-size:var(--fs-small)}
+/* inline code follows its context size but never drops under the 14px floor */
+code,kbd{font-family:var(--font-mono);font-size:max(.875em,var(--fs-small));background:var(--surface);border-radius:var(--radius-sm);padding:.1em .35em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- vertical flow ---------- */
+.page-head>*+*,section>*+*,.flow>*+*{margin-top:var(--flow)}
+.flow>*+section,.flow>section+*{margin-top:var(--section-gap)}
+section>h2+*{margin-top:16px}
+section>*+h3{margin-top:32px}
+section>h3+*{margin-top:8px}
+section>*+.fig,section>.fig+*,section>*+.tbl,section>.tbl+*{margin-top:32px}
+
+/* ---------- page head ---------- */
+.page-head{padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:0 16px}
+.kicker b{color:var(--accent)}
+.lead{font-size:var(--fs-lead);color:var(--text-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:.02em}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:.12em}
+.flow{margin-top:40px}
+
+/* ---------- section number ---------- */
+h2 .no{display:block;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* ---------- toc (この章で分かること) ---------- */
+.toc{border-block:1px solid var(--line);padding-block:16px}
+.toc .label,.aside .label,.summary .label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em}
+.toc .label{color:var(--accent);margin-bottom:8px}
+.toc ul,.toc ol{margin:0}
+
+/* ---------- asides ---------- */
+/* asides are not interactive: square corners (DADS radii stay on code and focus) */
+.aside{padding:16px 24px;font-size:1rem;display:grid;gap:8px}
+.note{background:var(--surface)}
+.note .label{color:var(--text-muted)}
+.analogy{background:var(--accent-bg)}
+.analogy .label{color:var(--accent)}
+.caution{background:var(--caution-bg);box-shadow:inset 3px 0 0 var(--caution)}
+.caution .label{color:var(--caution)}
+.aside-quiet{border:1px dashed var(--line-strong)}
+.aside-quiet .label{color:var(--text-muted)}
+.tag{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;border:1px solid var(--line-strong);padding:0 .4em;margin-right:.4em;white-space:nowrap}
+
+/* ---------- figures ---------- */
+.fig{counter-increment:fig;display:grid;gap:16px}
+.fig svg{display:block;width:100%;max-width:var(--fig-max);height:auto;margin-inline:auto;overflow:visible}
+.fig.is-wide svg{max-width:100%}
+.fig figcaption{font-size:var(--fs-small);color:var(--text-muted);line-height:1.75;text-wrap:pretty}
+.fig figcaption::before{content:"図" counter(fig) "　";font-weight:700;color:var(--text)}
+:lang(en) .fig figcaption::before{content:"Fig. " counter(fig) "  "}
+.only-wide{display:none!important}
+@media (min-width:600px){.only-wide{display:block!important}.only-narrow{display:none!important}}
+/* svg vocabulary: text */
+.fig svg text{font-family:var(--font-body);font-size:16px;fill:var(--text)}
+.fig svg .t-sm{font-size:14px;fill:var(--text-muted)}
+.fig svg .t-hd{font-size:17px;font-weight:700}
+.fig svg .t-acc{fill:var(--accent)}
+.fig svg .t-c1{fill:var(--cat-1)} .fig svg .t-c2{fill:var(--cat-2)} .fig svg .t-c3{fill:var(--cat-3)} .fig svg .t-c4{fill:var(--cat-4)}
+/* svg vocabulary: shapes */
+.fig svg .node{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.fig svg .node-soft{fill:var(--surface);stroke:none}
+.fig svg .node-plan{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:5 4}
+.fig svg .node-acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.75}
+.fig svg .node-c1{fill:var(--cat-1-bg);stroke:var(--cat-1);stroke-width:1.5}
+.fig svg .node-c2{fill:var(--cat-2-bg);stroke:var(--cat-2);stroke-width:1.5}
+.fig svg .node-c3{fill:var(--cat-3-bg);stroke:var(--cat-3);stroke-width:1.5}
+.fig svg .node-c4{fill:var(--cat-4-bg);stroke:var(--cat-4);stroke-width:1.5}
+.fig svg .zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.fig svg .zone-soft{fill:var(--surface);stroke:none}
+.fig svg .bar{fill:var(--line-strong)}
+.fig svg .bar-acc{fill:var(--accent)}
+.fig svg .dot{fill:var(--text-muted)}
+.fig svg .f-acc{fill:var(--accent)}
+.fig svg .f-c1{fill:var(--cat-1)} .fig svg .f-c2{fill:var(--cat-2)} .fig svg .f-c3{fill:var(--cat-3)} .fig svg .f-c4{fill:var(--cat-4)}
+/* svg vocabulary: lines (arrowheads come from the shared #arw / #arw-acc markers) */
+.fig svg .ln{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+.fig svg .ln-acc{fill:none;stroke:var(--accent);stroke-width:2}
+.fig svg .ln-dash{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.fig svg .ln-base{fill:none;stroke:var(--text);stroke-width:1.5}
+.ah{fill:var(--text-muted)} .ah-acc{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border-block:1.5px solid var(--text)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0}
+th{font-size:var(--fs-caption);font-weight:700;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--line-strong)}
+td{border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th:last-child,td:last-child{padding-right:0}
+td.key{font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- terms, steps, code ---------- */
+dl.terms{display:grid;gap:0}
+dl.terms dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+dl.terms dt:first-child{border-top:0;padding-top:0}
+dl.terms dd{margin:0 0 16px;color:var(--text-muted);font-size:1rem}
+ol.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.5em;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.2em;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-small);
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.75em;height:1.75em;display:grid;place-items:center;line-height:1}
+pre{white-space:pre;background:var(--surface);border-radius:var(--radius);padding:16px;overflow-x:auto;font-size:var(--fs-small);line-height:1.7}
+pre code{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:inherit;white-space:pre}
+blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(--text-muted)}
+
+/* ---------- dialogue (mentor on the left, learner on the right) ---------- */
+.dialog{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.line .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-small);font-weight:700;line-height:1;letter-spacing:0}
+/* bubbles are not interactive: square, the side and the tint say who speaks */
+.line .say{justify-self:start;max-width:34rem;padding:8px 16px;display:grid;gap:8px}
+.line .say>p{margin:0}
+.line.mentor .who{background:var(--accent);color:var(--bg)}
+.line.mentor .say{background:var(--accent-bg)}
+.line.learner{grid-template-columns:minmax(0,1fr) 32px}
+.line.learner .who{grid-column:2;grid-row:1;border:1.5px solid var(--line-strong);color:var(--text-muted);background:var(--bg)}
+.line.learner .say{grid-column:1;grid-row:1;justify-self:end;background:var(--surface)}
+.line .say pre{margin-top:0}
+.stage{font-size:var(--fs-small);color:var(--text-muted);font-style:italic;text-align:center;text-wrap:balance}
+:lang(ja) .stage{font-style:normal} /* DADS: no italics in Japanese */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- ending ---------- */
+.summary{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:8px}
+.summary .label{color:var(--accent)}
+.summary ol,.summary ul{margin:0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-small)}
+.pager a{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.pager a span{font-size:var(--fs-caption);color:var(--text-muted)}
+.pager a b{text-decoration:underline;text-underline-offset:.2em}
+.pager .next{margin-left:auto;text-align:right}
+.fine{font-size:var(--fs-caption);color:var(--text-subtle);line-height:1.7}
+
+@media (min-width:768px){
+  :root{--fs-h3:1.375rem;--fs-h2:2rem;--fs-h1:2.8125rem}
+}
+@media (max-width:480px){
+  :root{--fs-body:1rem;--fs-lead:1.0625rem;--section-gap:48px}
+  .aside{padding:16px}
+  td.key{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page acc-1">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="arw-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-acc"/></marker>
+  </defs>
+</svg>
+<header class="page-head">
+  <p class="kicker"><b>地形で読む日本史</b><span>出典・参考資料</span></p>
+  <h1>関門海峡、車道の真下を歩けるのに、岸ではどこに出る？</h1>
+  <p class="lead">関門トンネルの人道は780メートル。すぐ上を走る車は、なぜ入口から出口まで約3.5キロも走るのでしょうか？<br>下関と門司の両岸で、歩く人と車が地上に出る場所を追います。唐戸から門司港へ、橋や鉄道、連絡船で渡る道も比べます。</p>
+  <p class="meta"><span>資料 24 件</span><!-- video-link --></p>
+</header>
+
+<div class="flow">
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="no">01</span>参考にした資料</h2>
+    <p>動画の語りが述べた事実は、次の資料から取りました。</p>
+    <ol>
+      <li><a href="https://www.qsr.mlit.go.jp/n-michi/file/kannmonnTN1v3.pdf">NEXCO西日本九州支社 国道2号関門トンネル連絡調整会議第1回 2025-05-29 PDF p.10–13・20・25–26 位置図、断面図、縦断図、交通量、修繕</a></li>
+      <li><a href="https://kanmon.gr.jp/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/">関門海峡観光推進協議会 関門海峡Navi 交通 関門連絡船・人道・国道・関門橋・JR山陽本線・新幹線</a></li>
+      <li><a href="https://www.mlit.go.jp/tagengo-db/common/001781689.pdf">国土交通省 多言語解説文 関門トンネル人道 p.1</a></li>
+      <li><a href="https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB%E4%BA%BA%E9%81%93%E4%B8%8B%E9%96%A2%E5%81%B4/">関門海峡観光推進協議会 関門トンネル人道下関側 住所・案内</a></li>
+      <li><a href="https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB%E4%BA%BA%E9%81%93%E9%96%80%E5%8F%B8%E5%81%B4/">関門海峡観光推進協議会 関門トンネル人道門司側 住所・案内</a></li>
+      <li><a href="https://kanmon.gr.jp/kanmon2020/wp-content/uploads/%E9%96%A2%E9%96%80%E6%B5%B7%E5%B3%A1%E5%BE%80%E6%9D%A5%E3%83%9E%E3%83%83%E3%83%97_20250818.pdf">関門海峡観光推進協議会 関門海峡往来マップ 令和6年9月改訂（ファイル名20250818） 表面 移動のめやす・路線図、裏面 JR門司港駅</a></li>
+      <li><a href="https://corp.w-nexco.co.jp/newly/release/2017/02/corporate-release-kyushu-h29-0203.html">NEXCO西日本 2017-02-03 関門トンネルの通行止めを実施します §1・2 訂正後</a></li>
+      <li><a href="https://www.mlit.go.jp/policy/shingikai/content/002048306.pdf">国土交通省 本州・九州間の道路ネットワーク（関門橋・関門トンネルの概要） p.41 通行対象・橋長</a></li>
+      <li><a href="https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E6%A9%8B/">関門海峡観光推進協議会 関門橋 供用年月日・アクセス</a></li>
+      <li><a href="https://www.w-nexco.co.jp/faq/09/">NEXCO西日本 交通FAQ 高速道路で通行できない車両</a></li>
+      <li><a href="https://bike-news.jp/photo/423410">バイクのニュース 関門トンネル人道を通ってみた 現地撮影写真と説明</a></li>
+      <li><a href="https://meguru-shimonoseki.jp/transit-guide/">めぐる下関 船・鉄道・バスの乗換案内 唐戸市場へ・関門トンネル人道</a></li>
+      <li><a href="https://rikkyo.repo.nii.ac.jp/record/17969/files/A510_Dissertation_%E5%85%A8%E6%96%87.pdf#page=31">丸山宗志 立教大学 博士論文 港湾都市・門司港市街地の再編過程にみる観光地化の空間的特色 本文p.29 図II-3・表II-2</a></li>
+      <li><a href="https://www.jcca.or.jp/kaishi/236/236_doboku.pdf">建設コンサルタンツ協会 Consultant 236号 2007年7月 松村憲勇 世界初の海底トンネル「関門鉄道トンネル」pp.58–61 図1〜3・§5〜6</a></li>
+      <li><a href="https://www.jstage.jst.go.jp/article/jjseg1960/16/2/16_2_45/_pdf/-char/ja">吉川恵也（国鉄構造物設計事務所）新関門トンネルの海底区間地質調査 応用地質16巻2号 1975年6月 pp.45–47 図1・2</a></li>
+      <li><a href="https://www.city.kitakyushu.lg.jp/moji/file_0019.html">北九州市 門司区のあゆみ「昭和時代1」昭和17年4月・6月</a></li>
+      <li><a href="https://www.jrkyushu-timetable.jp/sp/2701/0008/00081301.html?d=20261225&amp;t=2750300">JR九州 2026年12月25日 下関発 列車時刻</a></li>
+      <li><a href="https://www.jrkyushu-timetable.jp/sp/2701/0021/00213801.html?d=20261225&amp;t=2834401">JR九州 2026年12月25日 門司港行 列車時刻</a></li>
+      <li><a href="https://www.jstage.jst.go.jp/article/jjseg1960/12/1/12_1_51/_pdf">池田和彦・大島洋志 山陽新幹線、岡山博多間の路線地質概要 応用地質12巻1号 1971年3月 p.59 §5.2 工事中の計画値</a></li>
+      <li><a href="https://www.jrfreight.co.jp/event150/history.html">JR貨物 貨物鉄道輸送150年の歴史 1942年 関門トンネル</a></li>
+      <li><a href="https://committees.jsce.or.jp/heritage/node/481">土木学会 選奨土木遺産 関門トンネル（在来線用）の解説シート 工法・開業日</a></li>
+      <li><a href="https://kanmon.gr.jp/areamap/%E5%94%90%E6%88%B8%E6%A1%9F%E6%A9%8B/">関門海峡観光推進協議会 唐戸桟橋 アクセス</a></li>
+      <li><a href="https://kanmon.gr.jp/areamap/%E3%83%9E%E3%83%AA%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%88%E3%82%82%E3%81%98/">関門海峡観光推進協議会 マリンゲートもじ アクセス</a></li>
+      <li><a href="https://www.sandenkotsu.co.jp/wp-content/uploads/2026/09/TT09_20261001.pdf">サンデン交通 2026年10月改正 平日43B p.4</a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="no">02</span>クレジット</h2>
+    <ul>
+      <li>音声: VOICEPEAK 女性1</li>
+      <li>図: NEXCO西日本九州支社 国道2号関門トンネル連絡調整会議第1回 2025-05-29 PDF p.10–13・20・25–26 位置図、断面図、縦断図、交通量、修繕をもとに作成 <a href="https://www.qsr.mlit.go.jp/n-michi/file/kannmonnTN1v3.pdf">https://www.qsr.mlit.go.jp/n-michi/file/kannmonnTN1v3.pdf</a></li>
+      <li>図: 関門海峡観光推進協議会 関門海峡Navi 交通 関門連絡船・人道・国道・関門橋・JR山陽本線・新幹線をもとに作成 <a href="https://kanmon.gr.jp/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/">https://kanmon.gr.jp/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/</a></li>
+      <li>図: 国土交通省 多言語解説文 関門トンネル人道 p.1をもとに作成 <a href="https://www.mlit.go.jp/tagengo-db/common/001781689.pdf">https://www.mlit.go.jp/tagengo-db/common/001781689.pdf</a></li>
+      <li>図: 関門海峡観光推進協議会 関門トンネル人道下関側 住所・案内をもとに作成 <a href="https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB%E4%BA%BA%E9%81%93%E4%B8%8B%E9%96%A2%E5%81%B4/">https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB%E4%BA%BA%E9%81%93%E4%B8%8B%E9%96%A2%E5%81%B4/</a></li>
+      <li>図: 関門海峡観光推進協議会 関門トンネル人道門司側 住所・案内をもとに作成 <a href="https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB%E4%BA%BA%E9%81%93%E9%96%80%E5%8F%B8%E5%81%B4/">https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB%E4%BA%BA%E9%81%93%E9%96%80%E5%8F%B8%E5%81%B4/</a></li>
+      <li>図: 関門海峡観光推進協議会 関門海峡往来マップ 令和6年9月改訂（ファイル名20250818） 表面 移動のめやす・路線図、裏面 JR門司港駅をもとに作成 <a href="https://kanmon.gr.jp/kanmon2020/wp-content/uploads/%E9%96%A2%E9%96%80%E6%B5%B7%E5%B3%A1%E5%BE%80%E6%9D%A5%E3%83%9E%E3%83%83%E3%83%97_20250818.pdf">https://kanmon.gr.jp/kanmon2020/wp-content/uploads/%E9%96%A2%E9%96%80%E6%B5%B7%E5%B3%A1%E5%BE%80%E6%9D%A5%E3%83%9E%E3%83%83%E3%83%97_20250818.pdf</a></li>
+      <li>図: NEXCO西日本 2017-02-03 関門トンネルの通行止めを実施します §1・2 訂正後をもとに作成 <a href="https://corp.w-nexco.co.jp/newly/release/2017/02/corporate-release-kyushu-h29-0203.html">https://corp.w-nexco.co.jp/newly/release/2017/02/corporate-release-kyushu-h29-0203.html</a></li>
+      <li>図: 国土交通省 本州・九州間の道路ネットワーク（関門橋・関門トンネルの概要） p.41 通行対象・橋長をもとに作成 <a href="https://www.mlit.go.jp/policy/shingikai/content/002048306.pdf">https://www.mlit.go.jp/policy/shingikai/content/002048306.pdf</a></li>
+      <li>図: 関門海峡観光推進協議会 関門橋 供用年月日・アクセスをもとに作成 <a href="https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E6%A9%8B/">https://kanmon.gr.jp/areamap/%E9%96%A2%E9%96%80%E6%A9%8B/</a></li>
+      <li>図: NEXCO西日本 交通FAQ 高速道路で通行できない車両をもとに作成 <a href="https://www.w-nexco.co.jp/faq/09/">https://www.w-nexco.co.jp/faq/09/</a></li>
+      <li>図: バイクのニュース 関門トンネル人道を通ってみた 現地撮影写真と説明をもとに作成 <a href="https://bike-news.jp/photo/423410">https://bike-news.jp/photo/423410</a></li>
+      <li>図: めぐる下関 船・鉄道・バスの乗換案内 唐戸市場へ・関門トンネル人道をもとに作成 <a href="https://meguru-shimonoseki.jp/transit-guide/">https://meguru-shimonoseki.jp/transit-guide/</a></li>
+      <li>図: 丸山宗志 立教大学 博士論文 港湾都市・門司港市街地の再編過程にみる観光地化の空間的特色 本文p.29 図II-3・表II-2をもとに作成 <a href="https://rikkyo.repo.nii.ac.jp/record/17969/files/A510_Dissertation_%E5%85%A8%E6%96%87.pdf#page=31">https://rikkyo.repo.nii.ac.jp/record/17969/files/A510_Dissertation_%E5%85%A8%E6%96%87.pdf#page=31</a></li>
+      <li>図: 建設コンサルタンツ協会 Consultant 236号 2007年7月 松村憲勇 世界初の海底トンネル「関門鉄道トンネル」pp.58–61 図1〜3・§5〜6をもとに作成 <a href="https://www.jcca.or.jp/kaishi/236/236_doboku.pdf">https://www.jcca.or.jp/kaishi/236/236_doboku.pdf</a></li>
+      <li>図: 吉川恵也（国鉄構造物設計事務所）新関門トンネルの海底区間地質調査 応用地質16巻2号 1975年6月 pp.45–47 図1・2をもとに作成 <a href="https://www.jstage.jst.go.jp/article/jjseg1960/16/2/16_2_45/_pdf/-char/ja">https://www.jstage.jst.go.jp/article/jjseg1960/16/2/16_2_45/_pdf/-char/ja</a></li>
+      <li>図: 北九州市 門司区のあゆみ「昭和時代1」昭和17年4月・6月をもとに作成 <a href="https://www.city.kitakyushu.lg.jp/moji/file_0019.html">https://www.city.kitakyushu.lg.jp/moji/file_0019.html</a></li>
+      <li>図: JR九州 2026年12月25日 下関発 列車時刻をもとに作成 <a href="https://www.jrkyushu-timetable.jp/sp/2701/0008/00081301.html?d=20261225&amp;t=2750300">https://www.jrkyushu-timetable.jp/sp/2701/0008/00081301.html?d=20261225&amp;t=2750300</a></li>
+      <li>図: JR九州 2026年12月25日 門司港行 列車時刻をもとに作成 <a href="https://www.jrkyushu-timetable.jp/sp/2701/0021/00213801.html?d=20261225&amp;t=2834401">https://www.jrkyushu-timetable.jp/sp/2701/0021/00213801.html?d=20261225&amp;t=2834401</a></li>
+      <li>図: 池田和彦・大島洋志 山陽新幹線、岡山博多間の路線地質概要 応用地質12巻1号 1971年3月 p.59 §5.2 工事中の計画値をもとに作成 <a href="https://www.jstage.jst.go.jp/article/jjseg1960/12/1/12_1_51/_pdf">https://www.jstage.jst.go.jp/article/jjseg1960/12/1/12_1_51/_pdf</a></li>
+      <li>図: JR貨物 貨物鉄道輸送150年の歴史 1942年 関門トンネルをもとに作成 <a href="https://www.jrfreight.co.jp/event150/history.html">https://www.jrfreight.co.jp/event150/history.html</a></li>
+      <li>図: 土木学会 選奨土木遺産 関門トンネル（在来線用）の解説シート 工法・開業日をもとに作成 <a href="https://committees.jsce.or.jp/heritage/node/481">https://committees.jsce.or.jp/heritage/node/481</a></li>
+      <li>図: 関門海峡観光推進協議会 唐戸桟橋 アクセスをもとに作成 <a href="https://kanmon.gr.jp/areamap/%E5%94%90%E6%88%B8%E6%A1%9F%E6%A9%8B/">https://kanmon.gr.jp/areamap/%E5%94%90%E6%88%B8%E6%A1%9F%E6%A9%8B/</a></li>
+      <li>図: 関門海峡観光推進協議会 マリンゲートもじ アクセスをもとに作成 <a href="https://kanmon.gr.jp/areamap/%E3%83%9E%E3%83%AA%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%88%E3%82%82%E3%81%98/">https://kanmon.gr.jp/areamap/%E3%83%9E%E3%83%AA%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%88%E3%82%82%E3%81%98/</a></li>
+      <li>図: サンデン交通 2026年10月改正 平日43B p.4をもとに作成 <a href="https://www.sandenkotsu.co.jp/wp-content/uploads/2026/09/TT09_20261001.pdf">https://www.sandenkotsu.co.jp/wp-content/uploads/2026/09/TT09_20261001.pdf</a></li>
+    </ul>
+  </section>
+
+  <p class="fine">資料の内容は、それぞれの公開元のページで確かめられます。リンク先が変わったときは、このページを直します。</p>
+</div>
+</div>
+</body>
+</html>
