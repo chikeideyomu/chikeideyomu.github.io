@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<title>さいたま新都心はなぜ大宮と浦和の間に？ 操車場の跡に移った国の仕事｜出典・参考資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 出典：デジタル庁デザインシステム https://design.digital.go.jp/dads/ （@digital-go-jp/design-tokens 2.0.1, MIT。役割の割り当て・ダークの段階・読み物の寸法は独自に編集） */
+/* ---------- tokens: light (ratios against --bg #FFFFFF; text >= 4.5:1 at every size, inks also on their tint) ---------- */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;            /* white — --ds-paper */
+  --surface:#F2F2F2;       /* solid-gray-50 — --ds-surface */
+  --text:#1A1A1A;          /* solid-gray-900 17.40 — --ds-ink */
+  --text-muted:#4D4D4D;    /* solid-gray-700 8.45, on surface 7.55 — --ds-ink-2 */
+  --text-subtle:#666666;   /* solid-gray-600 5.74, on surface 5.13 */
+  --line:#CCCCCC;          /* solid-gray-200 — --ds-rule, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.00, on surface 3.58 */
+  --cat-1:#0031D8; --cat-1-bg:#E8F1FE;  /* blue-800 8.64 (--ds-accent), on blue-50 7.59 */
+  --cat-2:#115A36; --cat-2-bg:#E6F5EC;  /* green-900 8.27, on green-50 7.34 */
+  --cat-3:#6E5600; --cat-3-bg:#FBF5E0;  /* yellow-1100 7.01, on yellow-50 6.43 */
+  --cat-4:#8B008B; --cat-4-bg:#F3E5F4;  /* magenta-900 8.50, on magenta-50 7.01 */
+  --caution:#AC3E00; --caution-bg:#FFEEE2; /* orange-900 6.10, on orange-50 5.40 (--ds-warn orange-800 is 4.29 there) */
+  --accent:var(--cat-1); --accent-bg:var(--cat-1-bg);
+
+  /* DADS: Noto Sans JP in 400/700 for Japanese and English alike; local Noto Sans CJK JP / Hiragino as fallback */
+  --font-body:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","Noto Sans Mono","SF Mono",Menlo,Consolas,monospace;
+  /* DADS type steps: 14 floor, 16/17 body, 18 lead, 20/22 h3, 28/32 h2, 36/45 h1 (larger steps from 768px) */
+  --fs-caption:.875rem; --fs-small:.875rem; --fs-body:1.0625rem; --fs-lead:1.125rem;
+  --fs-h3:1.25rem; --fs-h2:1.75rem; --fs-h1:2.25rem;
+  --lh-body:1.75; --lh-tight:1.4; --flow:16px;
+  /* DADS 8px spacing base; radii are DADS --border-radius-8 / -4, for code and focus only */
+  --measure:40rem; --section-gap:64px; --radius:8px; --radius-sm:4px; --fig-max:460px;
+}
+/* ---------- tokens: dark (DADS primitives; ratios against --bg #1A1A1A, inks also on their tint) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1A1A; --surface:#333333;
+    --text:#F2F2F2; --text-muted:#CCCCCC; --text-subtle:#B3B3B3;
+    --line:#4D4D4D; --line-strong:#7F7F7F;
+    --cat-1:#9DB7F9; --cat-1-bg:#000060;
+    --cat-2:#71C598; --cat-2-bg:#032213;
+    --cat-3:#EBB700; --cat-3-bg:#604B00;
+    --cat-4:#FF8EFF; --cat-4-bg:#3B003B;
+    --caution:#FFA66D; --caution-bg:#541E00;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1A1A;            /* solid-gray-900 */
+  --surface:#333333;       /* solid-gray-800 */
+  --text:#F2F2F2;          /* solid-gray-50 15.55, on surface 11.29 */
+  --text-muted:#CCCCCC;    /* solid-gray-200 10.84, on surface 7.87 */
+  --text-subtle:#B3B3B3;   /* solid-gray-300 8.30, on surface 6.03 */
+  --line:#4D4D4D;          /* solid-gray-700 2.06, hairlines only */
+  --line-strong:#7F7F7F;   /* solid-gray-500 4.35, on surface 3.16 */
+  --cat-1:#9DB7F9; --cat-1-bg:#000060;  /* blue-300 8.76, on blue-1200 9.05 */
+  --cat-2:#71C598; --cat-2-bg:#032213;  /* green-300 8.41, on green-1200 8.17 */
+  --cat-3:#EBB700; --cat-3-bg:#604B00;  /* yellow-500 9.37, on yellow-1200 4.52 */
+  --cat-4:#FF8EFF; --cat-4-bg:#3B003B;  /* magenta-300 8.76, on magenta-1200 8.46 */
+  --caution:#FFA66D; --caution-bg:#541E00; /* orange-300 9.06, on orange-1200 6.99 */
+}
+:root[data-theme="light"]{color-scheme:light}
+/* page accent: pick one category per page */
+.acc-1{--accent:var(--cat-1);--accent-bg:var(--cat-1-bg)}
+.acc-2{--accent:var(--cat-2);--accent-bg:var(--cat-2-bg)}
+.acc-3{--accent:var(--cat-3);--accent-bg:var(--cat-3-bg)}
+.acc-4{--accent:var(--cat-4);--accent-bg:var(--cat-4-bg)}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 16px;background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:var(--fs-body);line-height:var(--lh-body);line-break:strict;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+:lang(en){--lh-body:1.7;--lh-tight:1.3;--measure:38rem}
+.page{max-width:var(--measure);margin:0 auto;padding-block:40px 96px;counter-reset:fig}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance;margin:0;font-weight:700;font-feature-settings:"palt"}
+:lang(ja) :is(h1,h2,h3,.lead,figcaption){word-break:auto-phrase}
+h1{font-size:var(--fs-h1);letter-spacing:.01em}
+h2{font-size:var(--fs-h2);scroll-margin-top:24px}
+h3{font-size:var(--fs-h3);scroll-margin-top:24px}
+p,ul,ol,dl,figure,table,pre,blockquote{margin:0}
+p{text-wrap:pretty}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:8px}
+li::marker{color:var(--text-subtle)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+strong{font-weight:700}
+small,.small{font-size:var(--fs-small)}
+/* inline code follows its context size but never drops under the 14px floor */
+code,kbd{font-family:var(--font-mono);font-size:max(.875em,var(--fs-small));background:var(--surface);border-radius:var(--radius-sm);padding:.1em .35em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- vertical flow ---------- */
+.page-head>*+*,section>*+*,.flow>*+*{margin-top:var(--flow)}
+.flow>*+section,.flow>section+*{margin-top:var(--section-gap)}
+section>h2+*{margin-top:16px}
+section>*+h3{margin-top:32px}
+section>h3+*{margin-top:8px}
+section>*+.fig,section>.fig+*,section>*+.tbl,section>.tbl+*{margin-top:32px}
+
+/* ---------- page head ---------- */
+.page-head{padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:0 16px}
+.kicker b{color:var(--accent)}
+.lead{font-size:var(--fs-lead);color:var(--text-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:.02em}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:.12em}
+.flow{margin-top:40px}
+
+/* ---------- section number ---------- */
+h2 .no{display:block;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+
+/* ---------- toc (この章で分かること) ---------- */
+.toc{border-block:1px solid var(--line);padding-block:16px}
+.toc .label,.aside .label,.summary .label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.08em}
+.toc .label{color:var(--accent);margin-bottom:8px}
+.toc ul,.toc ol{margin:0}
+
+/* ---------- asides ---------- */
+/* asides are not interactive: square corners (DADS radii stay on code and focus) */
+.aside{padding:16px 24px;font-size:1rem;display:grid;gap:8px}
+.note{background:var(--surface)}
+.note .label{color:var(--text-muted)}
+.analogy{background:var(--accent-bg)}
+.analogy .label{color:var(--accent)}
+.caution{background:var(--caution-bg);box-shadow:inset 3px 0 0 var(--caution)}
+.caution .label{color:var(--caution)}
+.aside-quiet{border:1px dashed var(--line-strong)}
+.aside-quiet .label{color:var(--text-muted)}
+.tag{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:500;border:1px solid var(--line-strong);padding:0 .4em;margin-right:.4em;white-space:nowrap}
+
+/* ---------- figures ---------- */
+.fig{counter-increment:fig;display:grid;gap:16px}
+.fig svg{display:block;width:100%;max-width:var(--fig-max);height:auto;margin-inline:auto;overflow:visible}
+.fig.is-wide svg{max-width:100%}
+.fig figcaption{font-size:var(--fs-small);color:var(--text-muted);line-height:1.75;text-wrap:pretty}
+.fig figcaption::before{content:"図" counter(fig) "　";font-weight:700;color:var(--text)}
+:lang(en) .fig figcaption::before{content:"Fig. " counter(fig) "  "}
+.only-wide{display:none!important}
+@media (min-width:600px){.only-wide{display:block!important}.only-narrow{display:none!important}}
+/* svg vocabulary: text */
+.fig svg text{font-family:var(--font-body);font-size:16px;fill:var(--text)}
+.fig svg .t-sm{font-size:14px;fill:var(--text-muted)}
+.fig svg .t-hd{font-size:17px;font-weight:700}
+.fig svg .t-acc{fill:var(--accent)}
+.fig svg .t-c1{fill:var(--cat-1)} .fig svg .t-c2{fill:var(--cat-2)} .fig svg .t-c3{fill:var(--cat-3)} .fig svg .t-c4{fill:var(--cat-4)}
+/* svg vocabulary: shapes */
+.fig svg .node{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.fig svg .node-soft{fill:var(--surface);stroke:none}
+.fig svg .node-plan{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:5 4}
+.fig svg .node-acc{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.75}
+.fig svg .node-c1{fill:var(--cat-1-bg);stroke:var(--cat-1);stroke-width:1.5}
+.fig svg .node-c2{fill:var(--cat-2-bg);stroke:var(--cat-2);stroke-width:1.5}
+.fig svg .node-c3{fill:var(--cat-3-bg);stroke:var(--cat-3);stroke-width:1.5}
+.fig svg .node-c4{fill:var(--cat-4-bg);stroke:var(--cat-4);stroke-width:1.5}
+.fig svg .zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.fig svg .zone-soft{fill:var(--surface);stroke:none}
+.fig svg .bar{fill:var(--line-strong)}
+.fig svg .bar-acc{fill:var(--accent)}
+.fig svg .dot{fill:var(--text-muted)}
+.fig svg .f-acc{fill:var(--accent)}
+.fig svg .f-c1{fill:var(--cat-1)} .fig svg .f-c2{fill:var(--cat-2)} .fig svg .f-c3{fill:var(--cat-3)} .fig svg .f-c4{fill:var(--cat-4)}
+/* svg vocabulary: lines (arrowheads come from the shared #arw / #arw-acc markers) */
+.fig svg .ln{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+.fig svg .ln-acc{fill:none;stroke:var(--accent);stroke-width:2}
+.fig svg .ln-dash{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.fig svg .ln-base{fill:none;stroke:var(--text);stroke-width:1.5}
+.ah{fill:var(--text-muted)} .ah-acc{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border-block:1.5px solid var(--text)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0}
+th{font-size:var(--fs-caption);font-weight:700;letter-spacing:.04em;color:var(--text-muted);border-bottom:1px solid var(--line-strong)}
+td{border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+th:last-child,td:last-child{padding-right:0}
+td.key{font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- terms, steps, code ---------- */
+dl.terms{display:grid;gap:0}
+dl.terms dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+dl.terms dt:first-child{border-top:0;padding-top:0}
+dl.terms dd{margin:0 0 16px;color:var(--text-muted);font-size:1rem}
+ol.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.5em;margin:0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.2em;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-small);
+  color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.75em;height:1.75em;display:grid;place-items:center;line-height:1}
+pre{white-space:pre;background:var(--surface);border-radius:var(--radius);padding:16px;overflow-x:auto;font-size:var(--fs-small);line-height:1.7}
+pre code{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:inherit;white-space:pre}
+blockquote{border-left:2px solid var(--line-strong);padding-left:16px;color:var(--text-muted)}
+
+/* ---------- dialogue (mentor on the left, learner on the right) ---------- */
+.dialog{display:grid;gap:16px}
+.line{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.line .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-small);font-weight:700;line-height:1;letter-spacing:0}
+/* bubbles are not interactive: square, the side and the tint say who speaks */
+.line .say{justify-self:start;max-width:34rem;padding:8px 16px;display:grid;gap:8px}
+.line .say>p{margin:0}
+.line.mentor .who{background:var(--accent);color:var(--bg)}
+.line.mentor .say{background:var(--accent-bg)}
+.line.learner{grid-template-columns:minmax(0,1fr) 32px}
+.line.learner .who{grid-column:2;grid-row:1;border:1.5px solid var(--line-strong);color:var(--text-muted);background:var(--bg)}
+.line.learner .say{grid-column:1;grid-row:1;justify-self:end;background:var(--surface)}
+.line .say pre{margin-top:0}
+.stage{font-size:var(--fs-small);color:var(--text-muted);font-style:italic;text-align:center;text-wrap:balance}
+:lang(ja) .stage{font-style:normal} /* DADS: no italics in Japanese */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- ending ---------- */
+.summary{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:8px}
+.summary .label{color:var(--accent)}
+.summary ol,.summary ul{margin:0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-small)}
+.pager a{display:inline-flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none}
+.pager a span{font-size:var(--fs-caption);color:var(--text-muted)}
+.pager a b{text-decoration:underline;text-underline-offset:.2em}
+.pager .next{margin-left:auto;text-align:right}
+.fine{font-size:var(--fs-caption);color:var(--text-subtle);line-height:1.7}
+
+@media (min-width:768px){
+  :root{--fs-h3:1.375rem;--fs-h2:2rem;--fs-h1:2.8125rem}
+}
+@media (max-width:480px){
+  :root{--fs-body:1rem;--fs-lead:1.0625rem;--section-gap:48px}
+  .aside{padding:16px}
+  td.key{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page acc-1">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="arw-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-acc"/></marker>
+  </defs>
+</svg>
+<header class="page-head">
+  <p class="kicker"><b>地形で読む日本史</b><span>出典・参考資料</span></p>
+  <h1>さいたま新都心はなぜ大宮と浦和の間に？ 操車場の跡に移った国の仕事</h1>
+  <p class="lead">さいたま新都心には、なぜ大宮と浦和の間に国の役所が集まったのでしょうか。</p>
+  <p class="lead">大宮操車場の跡地にできた官庁街と、さいたま市の合併はどちらが先だったのでしょうか。</p>
+  <p class="meta"><span>資料 63 件</span><!-- video-link --></p>
+</header>
+
+<div class="flow">
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="no">01</span>参考にした資料</h2>
+    <p>動画の語りが述べた事実は、次の資料から取りました。</p>
+    <ol>
+      <li><a href="https://nippon.zaidan.info/seikabutsu/2000/00069/contents/036.htm">さいたま新都心での行政相談、第一歩（関東管区行政監察局長・松村雅生の寄稿、季刊行政相談86号、2000年）</a></li>
+      <li><a href="https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/10_2.pdf">行政財産・普通財産の管理処分（財務省財政史資料編、印刷pp.362–363、1996年10月14日原表）</a></li>
+      <li><a href="https://www.matsumuradenki.co.jp/wp-content/uploads/2023/01/210saitama.pdf">さいたまスーパーアリーナ納入事例210号（松村電機製作所、開業時の配置図・棟別表示、PDF p.1）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/001/010/015/014/p112268_d/fil/shinntoshinguidemap2.pdf">ガイドマップ本紙（市、PDF p.1沿革・p.2歩行者デッキと地上道）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/001/010/018/007/002/p010863_d/fil/taishouichiran_hodoukyou.pdf">道路附属物（横断歩道橋）長寿命化修繕計画・対象一覧（さいたま市 No.14～19、竣工年）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/001/010/015/014/p113097_d/fil/visionconference.pdf">さいたま新都心将来ビジョン参考資料（市、2024年3月、PDF9頁／印刷7頁年表、PDF10頁図1-2、PDF67頁／印刷65頁北袋1丁目）</a></li>
+      <li><a href="https://www.city.narashino.lg.jp/material/files/group/51/JTM.pdf">都市整備事例調査（習志野市、資料編 資-30、北与野デッキの整備期間）</a></li>
+      <li><a href="https://plaza.rakuten.co.jp/marutetsuex/diary/202602210000/">旧構内の写真・下りハンプ群線（元操車場従事者キハ１８１つばさ、昭和58年頃撮影との説明）</a></li>
+      <li><a href="https://www.ktr.mlit.go.jp/ktr_content/content/000875697.pdf">都市（さいたま市）の現状を踏まえて（関東地方整備局資料3、印刷pp.25–26、位置図・年表）</a></li>
+      <li><a href="https://maps.gsi.go.jp/#16/35.8937/139.6323/&amp;base=std&amp;ls=std%7Cgazo2&amp;disp=11">地理院地図・年代別空中写真供覧 1979～1983年（国土地理院、旧場内と東側本線・現図を同じ場所で切替）</a></li>
+      <li><a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院タイル一覧（地理院地図・年代別オルソ・単写真）</a></li>
+      <li><a href="https://www.gsi.go.jp/LAW/2930-index.html">国土地理院・地図の利用手続（国土地理院）</a></li>
+      <li><a href="https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-1980/N03-801001_11_GML.zip">国土数値情報 行政区域1980年10月1日・埼玉県（国交省、N03）</a></li>
+      <li><a href="https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-1985/N03-851001_11_GML.zip">国土数値情報 行政区域1985年10月1日・埼玉県（国交省、N03）</a></li>
+      <li><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_2.html">行政区域データ製品仕様（国交省、S55/S60の復元方法・利用条件）</a></li>
+      <li><a href="https://www.ur-lr.or.jp/forum/pdf/publication/2018/1bunkakai/2018_1-1.pdf">さいたま新都心のまちづくり（30年）（事業に携わった元埼玉県職員・堀本一夫、2018年発表、pp.1–7）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/detail?minId=111614854X00619891206">第116回参議院土地問題等特別委第6号（1989年12月6日、石井国土庁長官／三木政府委員）</a></li>
+      <li><a href="https://nlftp.mlit.go.jp/ksj/other/agreement_02.html">国土数値情報ダウンロードサービスコンテンツ利用規約（旧国土情報利用約款準拠版、第1〜3条）</a></li>
+      <li><a href="https://maps.gsi.go.jp/#17/35.889144/139.635954/">地理院地図（国土地理院、旧市境照合点付近の現図）</a></li>
+      <li><a href="https://www.jrtt.go.jp/corporate/public_relations/magazine/asset/no54.pdf">鉄道・運輸機構だより54号（JRTT、PDF p.7、大宮操車場跡地）</a></li>
+      <li><a href="https://www.jreast.co.jp/estation/station/info.aspx?StationCd=595">駅の情報・北与野（JR東日本、開業年月日・所在地）</a></li>
+      <li><a href="https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1711">駅の情報・さいたま新都心（JR東日本、開業年月日・所在地）</a></li>
+      <li><a href="https://www.katakura.co.jp/150th/index.html">創業150周年・大宮工場と社有地（片倉工業、1972年・1983年各項）</a></li>
+      <li><a href="https://www.mlit.go.jp/hakusyo/transport/shouwa59/ind000503/002.html">昭和59年運輸白書、国鉄の輸送改善・貨物輸送（運輸省、改正後2～8月）</a></li>
+      <li><a href="https://www.mlit.go.jp/common/000165209.pdf">国内調査 業務核都市・さいたま新都心（国交省、2011年6月、pp.1–11 表1〜4・図3/9）</a></li>
+      <li><a href="https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/3_3_3.pdf">国の行政機関等の移転対象リスト（財務省財政史、印刷pp.529–532 表3-3-6、1989年8月24日公表資料）</a></li>
+      <li><a href="https://www.railway-museum.jp/press/pdf/20180920_2.pdf">貨物ステーション展示案内（鉄道博物館、2018年、PDF pp.3–4）</a></li>
+      <li><a href="https://www.jtpa.or.jp/contents/pdf/toshi07.pdf">新都市拠点整備事業・調査地区（建設省都市局都市計画課、都市と交通7号・1985年、印刷p.36、大宮地区欄）</a></li>
+      <li><a href="https://report.jbaudit.go.jp/org/h07/1995-h07-0401-0.htm">平成7年度決算検査報告・国鉄清算事業団土地処分（会計検査院、土地処分の実施手順・実績）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/114314973X00519981014/123">国会議事録 1998年10月14日 富樫委員質問・旧国鉄土地の換地（実測でない）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/txt/114314973X00519981014/126">第143回国会・参議院 1998年10月14日、川崎運輸大臣の答弁（換地）</a></li>
+      <li><a href="https://www.mlit.go.jp/toshi/content/001983553.pdf">拠点に求められる機能、都市基盤整備公団パンフ図（国交省掲載 PDF p.5、地区内土地利用）</a></li>
+      <li><a href="https://www.nga.gr.jp/bank/details/9521/">さいたま新都心のまちづくり（知事会政策バンク、県による区画整理の認可・目的）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/detail?minId=111614854X00919891213">第116回参議院土地問題等特別委第9号（1989年12月13日、海部首相、東京圏内にとどまる指摘への答弁）</a></li>
+      <li><a href="https://kokkai.ndl.go.jp/simple/detail?minId=111214854X00419880516&amp;spkNum=171">第112回参議院土地問題等特別委員会第4号（1988年5月16日、北村政府委員・発言171）</a></li>
+      <li><a href="https://nippon.zaidan.info/seikabutsu/2000/00069/contents/037.htm">行政相談制度の広報（関東管区行政監察局長・松村雅生、季刊行政相談86号、2000年、特設合同相談）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/006/007/002/022/004/p090277.html">新庁舎整備等の検討経緯（さいたま市、合併協定から2022年条例まで）</a></li>
+      <li><a href="https://www.mlit.go.jp/hakusyo/syutoken_hakusyo/h13/images/h13syutoken_004.pdf">首都圏白書・平成12年度首都圏整備の推進（国交省、第3章3・5）</a></li>
+      <li><a href="https://www.mlit.go.jp/kokudoseisaku/content/001589161.pdf">国の行政機関等の移転先マップ（国交省、令和2年4月現在、印刷p.126、記号＝移転時期／年度）</a></li>
+      <li><a href="https://www.mlit.go.jp/hakusyo/syutoken_hakusyo/h15/images/h15syutoken_024.pdf">平成15年版首都圏白書（国交省、集団移転17機関の2000年5月完了）</a></li>
+      <li><a href="https://web.archive.org/web/20191004041142id_/https://www.water.go.jp/honsya/honsya/zaimu/zaimusyohyou/30/pdf/h30_jigyou.pdf">事業報告書（水資源機構、平成30年度、PDF p.7／印刷3「沿革」、PDF p.9／印刷5「事務所所在地」。機構発行の公式原典をInternet Archiveが2019-10-04に保存、現行の公式直リンクではない）</a></li>
+      <li><a href="https://dl.ndl.go.jp/view/prepareDownload?bundleNo=1&amp;contentNo=1&amp;itemId=info%3Andljp%2Fpid%2F3495419">水レターNo.18（水資源開発公団発行、表紙の本社広報課所在地）</a></li>
+      <li><a href="https://www.jstage.jst.go.jp/article/prohe1990/46/0/46_0_607/_pdf">水資源開発公団企画部調査課職員の研究報告（2002年2月、土木学会・水工学論文集46巻p.607、著者所属欄）</a></li>
+      <li><a href="https://www.water.go.jp/honsya/honsya/jigyosyo/index.html">独立行政法人水資源機構事業所（本社所在地）</a></li>
+      <li><a href="https://www.water.go.jp/honsya/honsya/zaimu/zaimusyohyou/06/pdf/r6_jigyo.pdf#page=54">令和6事業年度 事業報告書（水資源機構、現行公式公開、PDF p.54／印刷51 第15(5)「事務所の所在地」。同p.53の沿革には2002年11月の移転項目なし）</a></li>
+      <li><a href="https://www.mext.go.jp/component/b_menu/shingi/giji/__icsFiles/afieldfile/2012/11/05/1327590_003.pdf">日本原子力研究開発機構役員給与規程新旧対照表（文科省・独法評価委員会資料5、印刷4頁右欄。旧法人日本原子力研究所と柏市）</a></li>
+      <li><a href="https://www.ktr.mlit.go.jp/soshiki/soshiki00000043.html">関東地方整備局所在地（国交省、2号館へ2駅からの案内、同一目的地）</a></li>
+      <li><a href="https://www.maeda.co.jp/works/report/genba/25/25-1.html">東北本線与野・さいたま新都心間赤岩Bo改築工事 #1（前田建設、架替施工者）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/001/010/018/007/006/005/p070038_d/fil/akayamahigashi.pdf">赤山東線の事後評価・旧大原橋（さいたま市、PDF p.1）</a></li>
+      <li><a href="https://taisei-design.jp/de/news/2004/09_01.html">コクーン新都心開業（大成建設設計本部、設計者、2004年9月）</a></li>
+      <li><a href="https://www.taisei-design.jp/de/news/2015/05_01.html">コクーン2竣工（大成建設設計本部、2015年5月）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/006/007/004/011/006/001/004/p019492_d/fil/23jisshijyoukyou_1.pdf">県市等による8-1A街区見直し（市、平成23年度実施状況報告、事業4111、PDF108頁／印刷104頁）</a></li>
+      <li><a href="https://data-api.ifrc.org/documents/JP/Annual%20Report_Japan_2015_ja.pdf">日本赤十字社2015年年報（連盟公開版・2016年4月1日現在の施設所在地、PDF p.29）</a></li>
+      <li><a href="https://www.saitama-med.jrc.or.jp/guide/info/history.html">さいたま赤十字病院・沿革（病院、1934年7月から2017年1月）</a></li>
+      <li><a href="https://www.saitama-pho.jp/documents/1011/giyou.pdf">小児医療センターの概要（県立小児医療センター、平成28年4月1日現在）</a></li>
+      <li><a href="https://www.saitama-pho.jp/documents/1174/soukatu2019.pdf">総括編・沿革（県立小児医療センター、2019年度、PDF p.5）</a></li>
+      <li><a href="https://www.pref.saitama.lg.jp/e1601/gikai-gaiyou/h3006/l060.html">新都心における医療拠点（埼玉県議会、2018年6月、8-1A街区の質疑・答弁）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/006/007/011/001/003/p017425.html">平成24年2月補正予算・新都心8-1A街区支援（市、土地所有者と両病院の方針）</a></li>
+      <li><a href="https://www.saitama-pho.jp/c1401/saiyo/nurse/syouni.html">県立小児医療センターと周産期医療（地方独立行政法人 埼玉県立病院機構）</a></li>
+      <li><a href="https://www.pref.saitama.lg.jp/a0106/gappei/joukyou220323.html">埼玉県の市町村合併の状況（県、市町村名・新設合併年月日）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/006/007/002/022/004/p080012.html">本庁舎整備等に係る基本的な考え方（さいたま市、2021年2月）</a></li>
+      <li><a href="https://www.city.saitama.lg.jp/006/014/008/003/015/001/p129964.html">新庁舎整備基本設計完成（さいたま市、2026年4月28日）</a></li>
+      <li><a href="https://www.ur-net.go.jp/aboutus/publication/web-urpress61/town_saizensen1.html">北袋町一丁目地区・新都心公園（UR都市機構、UR PRESS 61）</a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="no">02</span>クレジット</h2>
+    <ul>
+      <li>音声: VOICEPEAK 女性1</li>
+      <li>写真: 地理院タイル（全国最新写真・1979〜1983年） / 国土地理院（公共データ利用規約第1.0版）（地理院タイル（国土地理院）を加工して作成） <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>図: 出典 国土数値情報（行政区域データ、1980・1985年）国土交通省（2026年12月26日取得）を地形で読む日本史が加工。復元図は時間・位置に誤差があり地籍境の特定には使えない。 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_2.html">https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_2.html</a></li>
+      <li>図: 商用可。権利・適用限界・利用条件を後続利用者まで伝達・継承。国土数値情報ダウンロードサービスコンテンツ利用規約 第1〜3条 <a href="https://nlftp.mlit.go.jp/ksj/other/agreement_02.html">https://nlftp.mlit.go.jp/ksj/other/agreement_02.html</a></li>
+      <li>図: 地理院タイル（国土地理院）を加工して作成 <a href="https://maps.gsi.go.jp/#17/35.889144/139.635954/">https://maps.gsi.go.jp/#17/35.889144/139.635954/</a></li>
+      <li>空中写真: 地理院タイル（全国最新写真（シームレス））を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>空中写真: 国土地理院 国土画像情報（1979〜1983年撮影）を加工して作成 <a href="https://maps.gsi.go.jp/development/ichiran.html">https://maps.gsi.go.jp/development/ichiran.html</a></li>
+      <li>図: 創業150周年・大宮工場と社有地（片倉工業、1972年・1983年各項） <a href="https://www.katakura.co.jp/150th/index.html">https://www.katakura.co.jp/150th/index.html</a></li>
+      <li>図: 昭和59年運輸白書、国鉄の輸送改善・貨物輸送（運輸省、改正後2～8月） <a href="https://www.mlit.go.jp/hakusyo/transport/shouwa59/ind000503/002.html">https://www.mlit.go.jp/hakusyo/transport/shouwa59/ind000503/002.html</a></li>
+      <li>図: 国内調査 業務核都市・さいたま新都心（国交省、2011年6月、pp.1–11 表1〜4・図3/9） <a href="https://www.mlit.go.jp/common/000165209.pdf">https://www.mlit.go.jp/common/000165209.pdf</a></li>
+      <li>図: 貨物ステーション展示案内（鉄道博物館、2018年、PDF pp.3–4） <a href="https://www.railway-museum.jp/press/pdf/20180920_2.pdf">https://www.railway-museum.jp/press/pdf/20180920_2.pdf</a></li>
+      <li>図: 鉄道・運輸機構だより54号（JRTT、PDF p.7、大宮操車場跡地） <a href="https://www.jrtt.go.jp/corporate/public_relations/magazine/asset/no54.pdf">https://www.jrtt.go.jp/corporate/public_relations/magazine/asset/no54.pdf</a></li>
+      <li>図: さいたま新都心のまちづくり（30年）（事業に携わった元埼玉県職員・堀本一夫、2018年発表、pp.1–7） <a href="https://www.ur-lr.or.jp/forum/pdf/publication/2018/1bunkakai/2018_1-1.pdf">https://www.ur-lr.or.jp/forum/pdf/publication/2018/1bunkakai/2018_1-1.pdf</a></li>
+      <li>図: 拠点に求められる機能、都市基盤整備公団パンフ図（国交省掲載 PDF p.5、地区内土地利用） <a href="https://www.mlit.go.jp/toshi/content/001983553.pdf">https://www.mlit.go.jp/toshi/content/001983553.pdf</a></li>
+      <li>図: 国の行政機関等の移転対象リスト（財務省財政史、印刷pp.529–532 表3-3-6、1989年8月24日公表資料） <a href="https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/3_3_3.pdf">https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/3_3_3.pdf</a></li>
+      <li>図: さいたま新都心での行政相談、第一歩（関東管区行政監察局長・松村雅生の寄稿、季刊行政相談86号、2000年） <a href="https://nippon.zaidan.info/seikabutsu/2000/00069/contents/036.htm">https://nippon.zaidan.info/seikabutsu/2000/00069/contents/036.htm</a></li>
+      <li>図: 行政相談制度の広報（関東管区行政監察局長・松村雅生、季刊行政相談86号、2000年、特設合同相談） <a href="https://nippon.zaidan.info/seikabutsu/2000/00069/contents/037.htm">https://nippon.zaidan.info/seikabutsu/2000/00069/contents/037.htm</a></li>
+      <li>図: 国の行政機関等の移転先マップ（国交省、令和2年4月現在、印刷p.126、記号＝移転時期／年度） <a href="https://www.mlit.go.jp/kokudoseisaku/content/001589161.pdf">https://www.mlit.go.jp/kokudoseisaku/content/001589161.pdf</a></li>
+      <li>図: 第116回参議院土地問題等特別委第6号（1989年12月6日、石井国土庁長官／三木政府委員） <a href="https://kokkai.ndl.go.jp/simple/detail?minId=111614854X00619891206">https://kokkai.ndl.go.jp/simple/detail?minId=111614854X00619891206</a></li>
+      <li>図: 事業報告書（水資源機構、平成30年度、PDF p.7／印刷3「沿革」、PDF p.9／印刷5「事務所所在地」。機構発行の公式原典をInternet Archiveが2019-10-04に保存、現行の公式直リンクではない） <a href="https://web.archive.org/web/20191004041142id_/https://www.water.go.jp/honsya/honsya/zaimu/zaimusyohyou/30/pdf/h30_jigyou.pdf">https://web.archive.org/web/20191004041142id_/https://www.water.go.jp/honsya/honsya/zaimu/zaimusyohyou/30/pdf/h30_jigyou.pdf</a></li>
+      <li>図: ガイドマップ本紙（市、PDF p.1沿革・p.2歩行者デッキと地上道） <a href="https://www.city.saitama.lg.jp/001/010/015/014/p112268_d/fil/shinntoshinguidemap2.pdf">https://www.city.saitama.lg.jp/001/010/015/014/p112268_d/fil/shinntoshinguidemap2.pdf</a></li>
+      <li>図: 日本原子力研究開発機構役員給与規程新旧対照表（文科省・独法評価委員会資料5、印刷4頁右欄。旧法人日本原子力研究所と柏市） <a href="https://www.mext.go.jp/component/b_menu/shingi/giji/__icsFiles/afieldfile/2012/11/05/1327590_003.pdf">https://www.mext.go.jp/component/b_menu/shingi/giji/__icsFiles/afieldfile/2012/11/05/1327590_003.pdf</a></li>
+      <li>図: 首都圏白書・平成12年度首都圏整備の推進（国交省、第3章3・5） <a href="https://www.mlit.go.jp/hakusyo/syutoken_hakusyo/h13/images/h13syutoken_004.pdf">https://www.mlit.go.jp/hakusyo/syutoken_hakusyo/h13/images/h13syutoken_004.pdf</a></li>
+      <li>図: 都市整備事例調査（習志野市、資料編 資-30、北与野デッキの整備期間） <a href="https://www.city.narashino.lg.jp/material/files/group/51/JTM.pdf">https://www.city.narashino.lg.jp/material/files/group/51/JTM.pdf</a></li>
+      <li>図: 道路附属物（横断歩道橋）長寿命化修繕計画・対象一覧（さいたま市 No.14～19、竣工年） <a href="https://www.city.saitama.lg.jp/001/010/018/007/002/p010863_d/fil/taishouichiran_hodoukyou.pdf">https://www.city.saitama.lg.jp/001/010/018/007/002/p010863_d/fil/taishouichiran_hodoukyou.pdf</a></li>
+      <li>図: 関東地方整備局所在地（国交省、2号館へ2駅からの案内、同一目的地） <a href="https://www.ktr.mlit.go.jp/soshiki/soshiki00000043.html">https://www.ktr.mlit.go.jp/soshiki/soshiki00000043.html</a></li>
+      <li>図: 都市（さいたま市）の現状を踏まえて（関東地方整備局資料3、印刷pp.25–26、位置図・年表） <a href="https://www.ktr.mlit.go.jp/ktr_content/content/000875697.pdf">https://www.ktr.mlit.go.jp/ktr_content/content/000875697.pdf</a></li>
+      <li>図: 県市等による8-1A街区見直し（市、平成23年度実施状況報告、事業4111、PDF108頁／印刷104頁） <a href="https://www.city.saitama.lg.jp/006/007/004/011/006/001/004/p019492_d/fil/23jisshijyoukyou_1.pdf">https://www.city.saitama.lg.jp/006/007/004/011/006/001/004/p019492_d/fil/23jisshijyoukyou_1.pdf</a></li>
+      <li>図: 日本赤十字社2015年年報（連盟公開版・2016年4月1日現在の施設所在地、PDF p.29） <a href="https://data-api.ifrc.org/documents/JP/Annual%20Report_Japan_2015_ja.pdf">https://data-api.ifrc.org/documents/JP/Annual%20Report_Japan_2015_ja.pdf</a></li>
+      <li>図: さいたま赤十字病院・沿革（病院、1934年7月から2017年1月） <a href="https://www.saitama-med.jrc.or.jp/guide/info/history.html">https://www.saitama-med.jrc.or.jp/guide/info/history.html</a></li>
+      <li>図: 小児医療センターの概要（県立小児医療センター、平成28年4月1日現在） <a href="https://www.saitama-pho.jp/documents/1011/giyou.pdf">https://www.saitama-pho.jp/documents/1011/giyou.pdf</a></li>
+      <li>図: 総括編・沿革（県立小児医療センター、2019年度、PDF p.5） <a href="https://www.saitama-pho.jp/documents/1174/soukatu2019.pdf">https://www.saitama-pho.jp/documents/1174/soukatu2019.pdf</a></li>
+      <li>図: 新都心における医療拠点（埼玉県議会、2018年6月、8-1A街区の質疑・答弁） <a href="https://www.pref.saitama.lg.jp/e1601/gikai-gaiyou/h3006/l060.html">https://www.pref.saitama.lg.jp/e1601/gikai-gaiyou/h3006/l060.html</a></li>
+      <li>図: 本庁舎整備等に係る基本的な考え方（さいたま市、2021年2月） <a href="https://www.city.saitama.lg.jp/006/007/002/022/004/p080012.html">https://www.city.saitama.lg.jp/006/007/002/022/004/p080012.html</a></li>
+      <li>図: 新庁舎整備基本設計完成（さいたま市、2026年4月28日） <a href="https://www.city.saitama.lg.jp/006/014/008/003/015/001/p129964.html">https://www.city.saitama.lg.jp/006/014/008/003/015/001/p129964.html</a></li>
+      <li>図: 新庁舎整備等の検討経緯（さいたま市、合併協定から2022年条例まで） <a href="https://www.city.saitama.lg.jp/006/007/002/022/004/p090277.html">https://www.city.saitama.lg.jp/006/007/002/022/004/p090277.html</a></li>
+      <li>図: 北袋町一丁目地区・新都心公園（UR都市機構、UR PRESS 61） <a href="https://www.ur-net.go.jp/aboutus/publication/web-urpress61/town_saizensen1.html">https://www.ur-net.go.jp/aboutus/publication/web-urpress61/town_saizensen1.html</a></li>
+      <li>ライセンス: 公共データ利用規約第1.0版 <a href="https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html">https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html</a></li>
+      <li>写真はすべて切り抜き・拡大縮小をし、文字を重ねて使用</li>
+    </ul>
+  </section>
+
+  <p class="fine">資料の内容は、それぞれの公開元のページで確かめられます。リンク先が変わったときは、このページを直します。</p>
+</div>
+</div>
+</body>
+</html>
